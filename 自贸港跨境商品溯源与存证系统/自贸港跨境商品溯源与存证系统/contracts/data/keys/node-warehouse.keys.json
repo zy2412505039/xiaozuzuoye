@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-warehouse",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEgDk9f/frTpl2lLE8UKS+1eTOiLkY\n+d1dPXruzzhGhurLyYiqmsDOp3ululXz7YSaQfVIOnFu+H/aejmjNlzlSQ==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgcIczJfY5x8R5MXOE\nDPTn5yeJDmIll9ldLfB+inZRmE2hRANCAASAOT1/9+tOmXaUsTxQpL7V5M6IuRj5\n3V09eu7POEaG6svJiKqawM6ne6W6VfPthJpB9Ug6cW74f9p6OaM2XOVJ\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}

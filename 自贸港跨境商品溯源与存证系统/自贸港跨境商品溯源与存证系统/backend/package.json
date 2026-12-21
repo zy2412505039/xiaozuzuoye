@@ -1,0 +1,16 @@
+{
+  "name": "ftz-trace-backend",
+  "version": "1.0.0",
+  "description": "自贸港跨境商品溯源与存证系统后端",
+  "private": true,
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4"
+  }
+}

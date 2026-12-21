@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "note": "IoT 可信采集设备注册表。私钥仅用于本地模拟采集签名；生产环境应置于设备安全芯片/HSM。",
+  "devices": [
+    {
+      "id": "IOT-COLD-01",
+      "name": "保税仓 1 号冷库温控探头",
+      "type": "temperature",
+      "role": "warehouse",
+      "unit": "℃",
+      "safeMin": 2,
+      "safeMax": 8,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEVe2FK8AFzOrFU8EpGVga+9ocA/kT\n+8QS8jGnD7t0i6haUVn4TSV7B423uSozTalTt8p3ay/t6RTOwGwd5WWgyw==\n-----END PUBLIC KEY-----\n",
+      "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgBqirijSDM8HeAoUp\nAyo3Sob5pewN2pox+N8k2i2ofsyhRANCAARV7YUrwAXM6sVTwSkZWBr72hwD+RP7\nxBLyMacPu3SLqFpRWfhNJXsHjbe5KjNNqVO3yndrL+3pFM7AbB3lZaDL\n-----END PRIVATE KEY-----\n",
+      "algorithm": "SM2-SM3"
+    },
+    {
+      "id": "IOT-COLD-02",
+      "name": "冷链车 A07 温控探头",
+      "type": "temperature",
+      "role": "logistics",
+      "unit": "℃",
+      "safeMin": 2,
+      "safeMax": 8,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE03bZVeBZBS3+fiL1kGzGVr2qWoqL\n/21hIVq5TyzGieq8Wgm0AQupUDOSyjASpZAMAUqiK7ZP2f6cV40AFRHkVg==\n-----END PUBLIC KEY-----\n",
+      "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgkKOHT52oZ9/03c8h\nwx1fRv2i8ynzAjeCs7KceTw6FoyhRANCAATTdtlV4FkFLf5+IvWQbMZWvapaiov/\nbWEhWrlPLMaJ6rxaCbQBC6lQM5LKMBKlkAwBSqIrtk/Z/pxXjQAVEeRW\n-----END PRIVATE KEY-----\n",
+      "algorithm": "SM2-SM3"
+    },
+    {
+      "id": "IOT-HUM-01",
+      "name": "保税仓湿度传感器",
+      "type": "humidity",
+      "role": "warehouse",
+      "unit": "%RH",
+      "safeMin": 35,
+      "safeMax": 75,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEr6Q3+p1wbhfvUlpS8LUPqw1PXWMz\nXG1FHqg+vGZB5O6DocdTDP6Ri4EOGulnNTR9u2jIqXGcXUPZ0S2FKkcjDQ==\n-----END PUBLIC KEY-----\n",
+      "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgkdJSNrZU5BGwLYad\nVoHWMcNNtZBOrf9ZYbju9uA8+KWhRANCAASvpDf6nXBuF+9SWlLwtQ+rDU9dYzNc\nbUUeqD68ZkHk7oOhx1MM/pGLgQ4a6Wc1NH27aMipcZxdQ9nRLYUqRyMN\n-----END PRIVATE KEY-----\n",
+      "algorithm": "SM2-SM3"
+    },
+    {
+      "id": "IOT-GPS-01",
+      "name": "干线运输 GPS 定位器",
+      "type": "gps",
+      "role": "logistics",
+      "unit": "lat,lng",
+      "safeMin": null,
+      "safeMax": null,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE94WaWXF9RlYblnUVdkemVhWW0SPc\ncC8c/KetGWZ9IXfgEq+DxnU9GNloTkuBax9c91E6y1VrLka3t+0KDXIQbg==\n-----END PUBLIC KEY-----\n",
+      "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgKYf7g9ZP1K174115\nb+DE3quEX5ZugxBsgp2Z3w9ebCmhRANCAAT3hZpZcX1GVhuWdRV2R6ZWFZbRI9xw\nLxz8p60ZZn0hd+ASr4PGdT0Y2WhOS4FrH1z3UTrLVWsuRre37QoNchBu\n-----END PRIVATE KEY-----\n",
+      "algorithm": "SM2-SM3"
+    }
+  ]
+}

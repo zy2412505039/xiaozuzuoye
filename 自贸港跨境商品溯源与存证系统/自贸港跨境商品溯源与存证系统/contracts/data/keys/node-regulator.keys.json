@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-regulator",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgP/0FSVrrSl41ER9m\nkXWb2a79QLaBFxE2UFIrc2FuTvmhRANCAATUk/KrPuhrpEisuajkUP6XURRWbGtq\nV04fkyZ/XYXZy9ZSKDiEqa5KpoJXD0A3KAWnVhvFk5v6nIceXnTS6zdx\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}

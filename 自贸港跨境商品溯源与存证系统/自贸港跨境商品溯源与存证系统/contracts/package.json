@@ -1,0 +1,11 @@
+{
+  "name": "ftz-trace-consortium-chain",
+  "version": "1.0.0",
+  "description": "自贸港跨境商品溯源联盟链（自研底层链，零外部依赖）",
+  "private": true,
+  "scripts": {
+    "init": "node scripts/init.js",
+    "start": "node scripts/start-all.js",
+    "reset": "node scripts/reset.js"
+  }
+}

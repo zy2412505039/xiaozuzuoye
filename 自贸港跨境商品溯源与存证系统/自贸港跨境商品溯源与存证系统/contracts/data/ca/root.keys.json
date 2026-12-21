@@ -1,0 +1,7 @@
+{
+  "issuer": "FTZ-TRACE-ROOT-CA",
+  "algorithm": "SM2-SM3",
+  "createdAt": "2026-12-16T05:10:32.021Z",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEabKCe7MU9+Nd4MqLUWRPFOI6uvl9\nyQcALpH1uAhEBqTll/sZQk5mpWofhbSr8fpgaStMFITsuqPQeBgsbOHx0Q==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgUyA8b4HWJWJxjYgW\n9oYjXwHSDVR0qeq5mD+i3S36HryhRANCAARpsoJ7sxT3413gyotRZE8U4jq6+X3J\nBwAukfW4CEQGpOWX+xlCTmalah+FtKvx+mBpK0wUhOy6o9B4GCxs4fHR\n-----END PRIVATE KEY-----\n"
+}

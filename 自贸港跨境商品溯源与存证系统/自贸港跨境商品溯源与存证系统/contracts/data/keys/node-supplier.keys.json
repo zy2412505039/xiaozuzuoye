@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-supplier",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEhgZB1z/2u49gCq7j54fSo/jQrV+H\nsQRg7XUOBA357j5L0WQtiPyxB3JmC0Vsm1U/92uBbM2mqmdRBzL4rIh4vg==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgHKSaVqNAYr8UhitA\nHD8ii+KWQRkqkL1topM7iyaBaRuhRANCAASGBkHXP/a7j2AKruPnh9Kj+NCtX4ex\nBGDtdQ4EDfnuPkvRZC2I/LEHcmYLRWybVT/3a4FszaaqZ1EHMvisiHi+\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}

@@ -1,0 +1,466 @@
+{
+  "abiVersion": "1.0",
+  "contract": "traceability",
+  "engine": "JS 确定性状态机（自研联盟链，零外部依赖）",
+  "sourceDigest": "sm3:7b0984ddccfe9349",
+  "source": "contracts/src/contract.js（PERMISSIONS / TRANSITIONS / EVENT_META / EXTENSION_METHODS）",
+  "crypto": {
+    "signature": "SM2（交易签名、出块者签名、设备签名、CA 多签）",
+    "digest": "SM3（区块哈希、状态根、Merkle 根）",
+    "canonicalization": "crypto.canonical（稳定序列化，所有节点一致）"
+  },
+  "consensus": {
+    "default": "pbft",
+    "plugins": [
+      "poa",
+      "pbft",
+      "async"
+    ],
+    "quorum": "2f+1（f=⌊(N−1)/3⌋，N=7 → f=2，quorum=5）"
+  },
+  "roleLabels": {
+    "supplier": "供应商",
+    "exporter": "出口商",
+    "warehouse": "仓储方",
+    "logistics": "物流承运商",
+    "customs": "海关",
+    "regulator": "监管机构",
+    "buyer": "买家"
+  },
+  "statusLabels": {
+    "REGISTERED": "已登记",
+    "QUALITY_CHECKED": "已质检",
+    "EXPORT_READY": "出口备货完成",
+    "PICKED_UP": "已揽收",
+    "WAREHOUSED": "已入库",
+    "OUTBOUND": "已出库",
+    "IN_TRANSIT": "运输中",
+    "BONDED_TRANSIT": "保税转运中",
+    "ARRIVED_PORT": "已到港",
+    "DECLARED": "已报关",
+    "CUSTOMS_INSPECTED": "海关已查验",
+    "RELEASED": "已放行",
+    "DELIVERED": "已签收",
+    "ACCEPTED": "买家已验收",
+    "ACCEPTANCE_EXCEPTION": "验收异常待处置",
+    "RETURNED": "验收不合格·退运处置",
+    "SETTLED": "货款已结算"
+  },
+  "extensionMethods": [
+    "contractRegister",
+    "contractActivate",
+    "contractFreeze",
+    "contractDeprecate",
+    "caRevoke",
+    "oracleSubmit",
+    "contractCall"
+  ],
+  "methodCount": 23,
+  "methods": [
+    {
+      "name": "registerProduct",
+      "label": "商品登记",
+      "roles": [
+        "supplier"
+      ],
+      "from": [
+        null
+      ],
+      "to": "REGISTERED",
+      "params": [
+        "productId",
+        "name",
+        "hsCode",
+        "origin",
+        "quantity",
+        "unit",
+        "manufacturer",
+        "batchNo",
+        "description"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "addQualityReport",
+      "label": "质检报告",
+      "roles": [
+        "supplier",
+        "regulator"
+      ],
+      "from": [
+        "REGISTERED",
+        "QUALITY_CHECKED"
+      ],
+      "to": "QUALITY_CHECKED",
+      "params": [
+        "productId",
+        "reportNo",
+        "result",
+        "inspector"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "exportReady",
+      "label": "出口备货确认",
+      "roles": [
+        "exporter"
+      ],
+      "from": [
+        "REGISTERED",
+        "QUALITY_CHECKED",
+        "EXPORT_READY"
+      ],
+      "to": "EXPORT_READY",
+      "params": [
+        "productId",
+        "note"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "exportManifest",
+      "label": "出口清单存证",
+      "roles": [
+        "exporter"
+      ],
+      "from": [
+        "EXPORT_READY",
+        "PICKED_UP",
+        "WAREHOUSED",
+        "IN_TRANSIT",
+        "ARRIVED_PORT"
+      ],
+      "to": null,
+      "params": [
+        "productId",
+        "manifestNo"
+      ],
+      "mode": "evidence-only（只存证不改状态）"
+    },
+    {
+      "name": "warehouseInbound",
+      "label": "仓储入库",
+      "roles": [
+        "warehouse"
+      ],
+      "from": [
+        "PICKED_UP"
+      ],
+      "to": "WAREHOUSED",
+      "params": [
+        "productId",
+        "warehouse",
+        "location"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "warehouseStorage",
+      "label": "仓储环境记录",
+      "roles": [
+        "warehouse",
+        "regulator"
+      ],
+      "from": [
+        "WAREHOUSED",
+        "OUTBOUND"
+      ],
+      "to": null,
+      "params": [
+        "productId",
+        "temperature",
+        "humidity"
+      ],
+      "mode": "evidence-only（只存证不改状态）"
+    },
+    {
+      "name": "warehouseOutbound",
+      "label": "仓储出库",
+      "roles": [
+        "warehouse"
+      ],
+      "from": [
+        "WAREHOUSED"
+      ],
+      "to": "OUTBOUND",
+      "params": [
+        "productId",
+        "note"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "logisticsPickup",
+      "label": "物流揽收",
+      "roles": [
+        "logistics"
+      ],
+      "from": [
+        "REGISTERED",
+        "QUALITY_CHECKED",
+        "EXPORT_READY"
+      ],
+      "to": "PICKED_UP",
+      "params": [
+        "productId",
+        "vehicle",
+        "driver"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "lineHaulTransit",
+      "label": "干线运输",
+      "roles": [
+        "logistics"
+      ],
+      "from": [
+        "OUTBOUND",
+        "IN_TRANSIT"
+      ],
+      "to": "IN_TRANSIT",
+      "params": [
+        "productId",
+        "from",
+        "to"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "logisticsTransit",
+      "label": "运输中转",
+      "roles": [
+        "logistics"
+      ],
+      "from": [
+        "IN_TRANSIT"
+      ],
+      "to": "IN_TRANSIT",
+      "params": [
+        "productId",
+        "location"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "bondedTransfer",
+      "label": "保税转运",
+      "roles": [
+        "logistics"
+      ],
+      "from": [
+        "IN_TRANSIT",
+        "BONDED_TRANSIT"
+      ],
+      "to": "BONDED_TRANSIT",
+      "params": [
+        "productId",
+        "bondedArea"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "logisticsArrival",
+      "label": "货物到港",
+      "roles": [
+        "logistics"
+      ],
+      "from": [
+        "BONDED_TRANSIT",
+        "IN_TRANSIT",
+        "OUTBOUND"
+      ],
+      "to": "ARRIVED_PORT",
+      "params": [
+        "productId",
+        "port"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "customsDeclare",
+      "label": "海关申报",
+      "roles": [
+        "customs"
+      ],
+      "from": [
+        "ARRIVED_PORT",
+        "DECLARED"
+      ],
+      "to": "DECLARED",
+      "params": [
+        "productId",
+        "declarationNo"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "customsInspect",
+      "label": "海关查验",
+      "roles": [
+        "customs"
+      ],
+      "from": [
+        "DECLARED",
+        "CUSTOMS_INSPECTED"
+      ],
+      "to": "CUSTOMS_INSPECTED",
+      "params": [
+        "productId",
+        "result"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "customsRelease",
+      "label": "海关放行",
+      "roles": [
+        "customs"
+      ],
+      "from": [
+        "CUSTOMS_INSPECTED",
+        "DECLARED"
+      ],
+      "to": "RELEASED",
+      "params": [
+        "productId",
+        "releaseNo"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "logisticsDeliver",
+      "label": "签收送达",
+      "roles": [
+        "logistics"
+      ],
+      "from": [
+        "RELEASED"
+      ],
+      "to": "DELIVERED",
+      "params": [
+        "productId",
+        "receiver"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "buyerAccept",
+      "label": "买家验收",
+      "roles": [
+        "buyer"
+      ],
+      "from": [
+        "DELIVERED",
+        "ACCEPTED"
+      ],
+      "to": "ACCEPTED",
+      "params": [
+        "productId",
+        "conclusion",
+        "reason"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "resolveException",
+      "label": "验收异常处置",
+      "roles": [
+        "regulator"
+      ],
+      "from": [
+        "ACCEPTANCE_EXCEPTION"
+      ],
+      "to": "ACCEPTED",
+      "params": [
+        "productId",
+        "disposal",
+        "note"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "buyerSettle",
+      "label": "货款结算",
+      "roles": [
+        "buyer"
+      ],
+      "from": [
+        "ACCEPTED"
+      ],
+      "to": "SETTLED",
+      "params": [
+        "productId",
+        "amount"
+      ],
+      "mode": "state-transition（状态迁移）"
+    },
+    {
+      "name": "regulatorAudit",
+      "label": "监管审计",
+      "roles": [
+        "regulator"
+      ],
+      "from": "ANY",
+      "to": null,
+      "params": [
+        "productId",
+        "note"
+      ],
+      "mode": "evidence-only（只存证不改状态）"
+    },
+    {
+      "name": "sensitiveDeposit",
+      "label": "敏感单据存证",
+      "roles": [
+        "supplier",
+        "exporter",
+        "warehouse",
+        "logistics",
+        "customs",
+        "buyer",
+        "regulator"
+      ],
+      "from": "ANY",
+      "to": null,
+      "params": [
+        "productId",
+        "docType",
+        "cipherRef"
+      ],
+      "mode": "evidence-only（只存证不改状态）"
+    },
+    {
+      "name": "iotTelemetry",
+      "label": "IoT 可信采集",
+      "roles": [
+        "warehouse",
+        "logistics"
+      ],
+      "from": "ANY",
+      "to": null,
+      "params": [
+        "productId",
+        "data{deviceId,ts,metric,value,unit,signature}"
+      ],
+      "mode": "evidence-only（只存证不改状态）"
+    },
+    {
+      "name": "autoSettle",
+      "label": "条件触发自动结算",
+      "roles": [
+        "buyer"
+      ],
+      "from": [
+        "ACCEPTED"
+      ],
+      "to": "SETTLED",
+      "params": [
+        "productId"
+      ],
+      "mode": "state-transition（状态迁移）"
+    }
+  ],
+  "note": "ABI 为链上状态机的机器可读描述；调用统一经 /api/chain/transaction 提交，由业务角色对应节点 SM2 签名后进入 PBFT 共识。"
+}

@@ -1,0 +1,6 @@
+{
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEtirDc2wKJpsFMfgZFaAMO7uKNbQp\n09m0T712nMYHHK4rgpDpUqmlUYRfzl+N/yecfPR8hkxc7LE+b0gVDngQjw==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgwbhpuHJr7M4gml4m\nBM4xlNuJldZ7cVCvBVVxZ/7MDuuhRANCAAS2KsNzbAommwUx+BkVoAw7u4o1tCnT\n2bRPvXacxgccriuCkOlSqaVRhF/OX43/J5x89HyGTFzssT5vSBUOeBCP\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3",
+  "id": "CNAS-INSPECTION-LAB"
+}

@@ -1,0 +1,134 @@
+{
+  "nodeId": "node-regulator",
+  "entries": [
+    {
+      "index": 0,
+      "blockHash": "94fd8ddd506ba87fb1dbcb45983dffcf4f8c1a4a144d5b592b65cf819a33a70e",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "txCount": 0,
+      "summary": {
+        "productCount": 0,
+        "eventCount": 0,
+        "productIds": [],
+        "byStatus": {}
+      }
+    },
+    {
+      "index": 1,
+      "blockHash": "ea04244fe730c42b406961563c6148785da18fe22b0c58551d1cbdf7eab60ab6",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "timestamp": "2026-12-19T13:54:47.494Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 0,
+        "eventCount": 0,
+        "productIds": [],
+        "byStatus": {}
+      }
+    },
+    {
+      "index": 2,
+      "blockHash": "dcbf9faec5a1dc7c54102ca1254bb7c6b251ef145b62bad8957ed877afb7fd93",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "timestamp": "2026-12-19T13:54:47.521Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 0,
+        "eventCount": 0,
+        "productIds": [],
+        "byStatus": {}
+      }
+    },
+    {
+      "index": 3,
+      "blockHash": "79da121579f9c49a243ce7341b0d9dd8f9279dcbca3bc8df28ea51389f05f772",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "timestamp": "2026-12-19T13:54:47.537Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 0,
+        "eventCount": 0,
+        "productIds": [],
+        "byStatus": {}
+      }
+    },
+    {
+      "index": 4,
+      "blockHash": "a1960cf441251ebb020beebd5ff8e4cdf42842e3aebab1ef134830666a4f3b03",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "timestamp": "2026-12-19T13:54:47.557Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 0,
+        "eventCount": 0,
+        "productIds": [],
+        "byStatus": {}
+      }
+    },
+    {
+      "index": 5,
+      "blockHash": "95b318c331d0e48c08d031c6e9a3e9476dbe8fc5fb181db4e8b48b7dd8a2c616",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "timestamp": "2026-12-19T13:54:47.598Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 0,
+        "eventCount": 0,
+        "productIds": [],
+        "byStatus": {}
+      }
+    },
+    {
+      "index": 6,
+      "blockHash": "2bb5f3cfc82c2371d66ab51cd9fb82f71ed5597ca5dcd02e9919ba8d4cfccaf8",
+      "stateRoot": "a4ced9229b922cddfb611a2c1ac2e18067550667effefe6d46bd17e90cb9940d",
+      "timestamp": "2026-12-19T13:54:47.617Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 1,
+        "eventCount": 1,
+        "productIds": [
+          "GOV-TEST-001"
+        ],
+        "byStatus": {
+          "REGISTERED": 1
+        }
+      }
+    },
+    {
+      "index": 7,
+      "blockHash": "290b3ccc6ed251b32be3e05b7f5a98d72f839e536a2facc58dcc7c7a5b8e67f1",
+      "stateRoot": "1f329b221f58d5150941f6f7c24c8ace2db0c42ab08ee526be4d5ad5916ca800",
+      "timestamp": "2026-12-19T13:54:47.634Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 1,
+        "eventCount": 2,
+        "productIds": [
+          "GOV-TEST-001"
+        ],
+        "byStatus": {
+          "QUALITY_CHECKED": 1
+        }
+      }
+    },
+    {
+      "index": 8,
+      "blockHash": "6974bfc894c701fe12d043fba764bdf1aa2ed3006eea3a4fafd5c92ad3d5cf0c",
+      "stateRoot": "1f329b221f58d5150941f6f7c24c8ace2db0c42ab08ee526be4d5ad5916ca800",
+      "timestamp": "2026-12-19T13:54:47.649Z",
+      "txCount": 1,
+      "summary": {
+        "productCount": 1,
+        "eventCount": 2,
+        "productIds": [
+          "GOV-TEST-001"
+        ],
+        "byStatus": {
+          "QUALITY_CHECKED": 1
+        }
+      }
+    }
+  ]
+}

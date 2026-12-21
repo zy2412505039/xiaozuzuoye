@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "chainId": "ftz-trace-chain-2026",
+  "issuer": "FTZ-TRACE-ROOT-CA",
+  "algorithm": "SM2-SM3",
+  "caPublicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEabKCe7MU9+Nd4MqLUWRPFOI6uvl9\nyQcALpH1uAhEBqTll/sZQk5mpWofhbSr8fpgaStMFITsuqPQeBgsbOHx0Q==\n-----END PUBLIC KEY-----\n",
+  "generatedAt": "2026-12-18T06:15:02.690Z",
+  "note": "IoT 设备身份证书：由联盟根 CA 签发，绑定设备 ID / 归属角色 / 设备 SM2 公钥 / chainId / 有效期；采集前须通过 verifyCertificate 校验。",
+  "certificates": {
+    "IOT-COLD-01": {
+      "serial": "FTZ-CA-F518D2E6EA7109D3",
+      "chainId": "ftz-trace-chain-2026",
+      "nodeId": "IOT-COLD-01",
+      "role": "warehouse",
+      "roleLabel": "保税仓 1 号冷库温控探头",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEVe2FK8AFzOrFU8EpGVga+9ocA/kT\n+8QS8jGnD7t0i6haUVn4TSV7B423uSozTalTt8p3ay/t6RTOwGwd5WWgyw==\n-----END PUBLIC KEY-----\n",
+      "issuedAt": "2026-01-01T00:00:00.000Z",
+      "expiresAt": "2035-12-30T00:00:00.000Z",
+      "issuer": "FTZ-TRACE-ROOT-CA",
+      "algorithm": "SM2-SM3",
+      "signature": "30450220027d7dc4b3c7fae759a3912f8a761f8fe98b2313c3d3c0e5e74b43b1103f8643022100e3abfc930e668cc472a28dc67e83396c88a7bae2c81899afa9c65eb5efecc5ed"
+    },
+    "IOT-COLD-02": {
+      "serial": "FTZ-CA-8A358DD75F66FB56",
+      "chainId": "ftz-trace-chain-2026",
+      "nodeId": "IOT-COLD-02",
+      "role": "logistics",
+      "roleLabel": "冷链车 A07 温控探头",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE03bZVeBZBS3+fiL1kGzGVr2qWoqL\n/21hIVq5TyzGieq8Wgm0AQupUDOSyjASpZAMAUqiK7ZP2f6cV40AFRHkVg==\n-----END PUBLIC KEY-----\n",
+      "issuedAt": "2026-01-01T00:00:00.000Z",
+      "expiresAt": "2035-12-30T00:00:00.000Z",
+      "issuer": "FTZ-TRACE-ROOT-CA",
+      "algorithm": "SM2-SM3",
+      "signature": "3045022100dc3f621e91ffe91a27d0175a931ca9a0fa31f01e8a672a8d8e4d9d7d0471707a02205681ebd847c69a1db148ec84b8e612362c3fdf12c1532e681dc911e302755333"
+    },
+    "IOT-HUM-01": {
+      "serial": "FTZ-CA-49E1371563F00705",
+      "chainId": "ftz-trace-chain-2026",
+      "nodeId": "IOT-HUM-01",
+      "role": "warehouse",
+      "roleLabel": "保税仓湿度传感器",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEr6Q3+p1wbhfvUlpS8LUPqw1PXWMz\nXG1FHqg+vGZB5O6DocdTDP6Ri4EOGulnNTR9u2jIqXGcXUPZ0S2FKkcjDQ==\n-----END PUBLIC KEY-----\n",
+      "issuedAt": "2026-01-01T00:00:00.000Z",
+      "expiresAt": "2035-12-30T00:00:00.000Z",
+      "issuer": "FTZ-TRACE-ROOT-CA",
+      "algorithm": "SM2-SM3",
+      "signature": "3045022012aa2feb9353dc18b72f0548c46c072ddf8fa6e3ce54ebb7fafe33e1cb7f5d27022100b7a9184615e0cfa75431454c1487898b8ca6095f5ec9079e8ef5752b5ac33cce"
+    },
+    "IOT-GPS-01": {
+      "serial": "FTZ-CA-D3CB83B13E454564",
+      "chainId": "ftz-trace-chain-2026",
+      "nodeId": "IOT-GPS-01",
+      "role": "logistics",
+      "roleLabel": "干线运输 GPS 定位器",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE94WaWXF9RlYblnUVdkemVhWW0SPc\ncC8c/KetGWZ9IXfgEq+DxnU9GNloTkuBax9c91E6y1VrLka3t+0KDXIQbg==\n-----END PUBLIC KEY-----\n",
+      "issuedAt": "2026-01-01T00:00:00.000Z",
+      "expiresAt": "2035-12-30T00:00:00.000Z",
+      "issuer": "FTZ-TRACE-ROOT-CA",
+      "algorithm": "SM2-SM3",
+      "signature": "3046022100fccdbe154796e50473e60275ec2f1992a0b7e3b422b3b0671f2df6de2b16343f022100d9ca0673e423c40cb362e859d8dcd866bb82de66d681d0b5badcdfeac6dece2a"
+    }
+  }
+}

@@ -1,0 +1,576 @@
+{
+  "records": {
+    "OC-1797395297832-3CF588": {
+      "offchainId": "OC-1797395297832-3CF588",
+      "productId": "DEMO-1797395285650",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "b373eb08c70955e056862c8fc1faa453",
+        "ciphertext": "7ca94d67280f0ce62066e1c52c7db1eb568ab29aec6bef2604c8db1ba2ca0d7d9cf6af16e80aa44e95500b890ee35b4bab3a6c34758984043eca8b8d4bf2dd83775025c875db1da91d4a59bd835b9da1caf409149a2b1c55098a208db624ef465253bcb0ef008958aec49e33254ec55e"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-16T04:28:17.833Z"
+    },
+    "OC-1797395328879-6DFABF": {
+      "offchainId": "OC-1797395328879-6DFABF",
+      "productId": "DEMO-1797395317763",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "db98bf2ca61af25f8fe5378c1b279e46",
+        "ciphertext": "49aa757a3020d772112f175c1ccf16b29c4fbbd69eae85ab92f2c4d0fdce9055900f2c043531c0f8e685f7c3caf4df417b6c8c2b0b0eb331bb6c0b23753de8b37c786f97af4fcff3e4958d32286cf04486f6461f7d977d2297914c683d59101929d94ad58af69289e55dbdf94e91f189"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-16T04:28:48.879Z"
+    },
+    "OC-1797398519752-E01550": {
+      "offchainId": "OC-1797398519752-E01550",
+      "productId": "DEMO-1797398508900",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "1527f7d41d15656ae39bb438c9024bb4",
+        "ciphertext": "65a494bd9aefcadc73c610fa976904f240e38d4ebe9bf0af40615f63a917cc27bd2e61fe4334898ce44741d8636f7308dc28d2fc8ad179ffee22e129b51a7f7650eee1fb142ac365f0d944f352a42cbff08bbb85e6127eaf25eb25ea301d6e02e6a281761512d9c11daa8f6ad1830f6f"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-16T05:21:59.752Z"
+    },
+    "OC-1797399330611-6F0344": {
+      "offchainId": "OC-1797399330611-6F0344",
+      "productId": "DEMO-1797399320428",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "afb97df86d76a5edc8c2182a23c80b75",
+        "ciphertext": "1cd712abbfae2d9254af2ab47103f6253083aabcefa2c0a9577a83e0d4af70191a6d1a35b670ebf65b3409e9d76e9afbb899d426e3abfbe5d32ef9f704b90d91b253b5b57bad01feff9a40d0e5beb9059d6c303feeafaf06f3fcb3badf89f4d46285c28dfb808ae40ed7c1f64cfd0f07"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-16T05:35:30.611Z"
+    },
+    "OC-1797399605237-3153FE": {
+      "offchainId": "OC-1797399605237-3153FE",
+      "productId": "DEMO-1797399596881",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "022c70bba588ff27b2eb776540dd2971",
+        "ciphertext": "948b7c5a7ffd0e7fe5c7b336dc2d01ababde5f07dc4a104a3d5927d0d018e971653f7519d8a6aaf815b50878fba14143a76124e39869ff6643a94f45b6b070efbdaf15a74998b985f3b7b65227fdd4bc0d9f8700f9fd979c62cb0b6f236ed52c3348bdf92972f9b4fae97877358d144b"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-16T05:40:05.237Z"
+    },
+    "OC-1797399765251-150767": {
+      "offchainId": "OC-1797399765251-150767",
+      "productId": "DEMO-1797399754925",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "5259bb5bc5753d783f5ce91544d53093",
+        "ciphertext": "50f19063d5e21ec1cf6ea73c932d24ce47476763e76d81d61a98595f69dfc736acd65c2e3e9f0280e39825570f2efe2240b1143a56d89b920535eaa76f6763aa42403bd48e16cefd49b6dee19bf14390bf3c274b07cc9fcf3d34664c3fff25507901adae8d41240cdb4daa79557dd344"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-16T05:42:45.251Z"
+    },
+    "OC-1797475927732-5A0E83": {
+      "offchainId": "OC-1797475927732-5A0E83",
+      "productId": "DEMO-1797475918498",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "8b9852307ea61fa60277050f61bf9e0d",
+        "ciphertext": "db43ed0d278630acbd3a6716ea11b0cd563ce6e8c620ffd2a9e2e128a78aa1bbcc486f0c0dd5134143a35c7c791c030372fcdf8bfeb403ea5d6f2dd6d00fe4823bea2e6f5974fd48b71d2cd88d98f88a9354a073aa655844b10ff2ff92058c7b18cd27c9c575bedaeb462ca479c574cc"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T02:52:07.733Z"
+    },
+    "OC-1797478781879-6EDD04": {
+      "offchainId": "OC-1797478781879-6EDD04",
+      "productId": "DEMO-1797478761936",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "7490e6c6f44ea872da97b13086f64586",
+        "ciphertext": "d5c1ddd959edaa8f1f9ae75912ffadf78b7743a7c1e5b75429f7055293a47efda9728a1cf552c6e912b3060c49fbffd2cb1bda8612407e1225cfbf6c80fefd139cb83fc1658ea43c894b04702514598970519810a9d55af8854ea21599fb5f601867d00c775a11c24930e791af0629ca"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T03:39:41.880Z"
+    },
+    "OC-1797488470472-4A50EC": {
+      "offchainId": "OC-1797488470472-4A50EC",
+      "productId": "DEMO-1797488447737",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "9ad66de83826fc17abe7525200520d01",
+        "ciphertext": "c6c37ddbfa35a385d744bae60963125025e1ba05f02aa39818922cc68b29622e9347ae9df960b3f044f13b45e299fa5008e56e19f1922168b5924f07a5487ddd8c2fe1bc563e094ea6019874e25ad692df594f923d59b13accf05206e6320af3269fe0945954185c13b19c6e0abb55f5"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T06:21:10.475Z"
+    },
+    "OC-1797489058303-58D4AF": {
+      "offchainId": "OC-1797489058303-58D4AF",
+      "productId": "DEMO-1797489038147",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "18dd966e8d8b102a9ffe48d9be1833e6",
+        "ciphertext": "12e9bafa9b02347a5ecad9ca97c0f6f5c58e64913cbf8c175fa491821e695fb251511275427803e69b60b32b73b3aa43753df9da3dae738c3fe63e6dc5b2270aaafca0b4c644eaa15ce20eef7595d222e2db3b8523db17da0c08e545cb6a9248bf21a937168d557b2221f17381df7d67"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T06:30:58.305Z"
+    },
+    "OC-1797489090724-4258EC": {
+      "offchainId": "OC-1797489090724-4258EC",
+      "productId": "DEMO-1797489067269",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "6b01af71caa0dc46f978db9d9005db18",
+        "ciphertext": "f250557b158b50a7b0b29c0991948719dc17ca081f64b27a2b870048196cd33a3775fb361ce37da9d27831c158610102891144e4ad50b9900086140b0762d754a7665b29664afbb1d6f0c782f992ed276c392a003145036f9cb28ab9b05c1494ba13916101ae1e1f588d219079acc331"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T06:31:30.725Z"
+    },
+    "OC-1797489999237-A86AF6": {
+      "offchainId": "OC-1797489999237-A86AF6",
+      "productId": "DEMO-1797489987242",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "159175147a2da9a4ed0ec98719bf0489",
+        "ciphertext": "db920d7a1144fb06d3be9c9ead471e14f1d50ddecd481686b666257740ea543767e6e1187bb1ff00ce4456a7cddaba6a4c13d3f8e2eccbfa2156e65909d03c7945fcb943384c2d7b6982eef9e58df506919f28b16b3a254016d4977ebb25cc80ab6012f828d18415771c5b5324fe0c9e"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T06:46:39.238Z"
+    },
+    "OC-1797490293723-C2CFCB": {
+      "offchainId": "OC-1797490293723-C2CFCB",
+      "productId": "DEMO-1797490275528",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "211ea34e1766445247afc4c4d74a3c32",
+        "ciphertext": "5bc97e540c94129739b9cd47848936b6cd7b497109f437bff2cf5412e33061b535f8499841342461f66804fb58d4c725fc9b65614eaad6f76077d30414b4aa82fc5f2088e89ba087850875ca678097975a45c6706a6aec30e3d5061a7cbd2b0a4310acb93757ae94ac78009748b9118d"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T06:51:33.723Z"
+    },
+    "OC-1797492856116-C3164C": {
+      "offchainId": "OC-1797492856116-C3164C",
+      "productId": "DEMO-1797492836004",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "306b4026cb35a2f1d6853d823d0b2594",
+        "ciphertext": "db030f6d7adb114937f4b3a38adb4a2c8cccda882d09e2a43c3fbdc644c504b6f3ea5a7e2b7d5cec9e8e91ad5876a63ee46e680215ad963aad7b9ba3ec6edbad6502b7dc476ecf0c86cd756fa306f7ed80c9715ada566322629f439b5309390498bcee1dc9abdc427af6264d8ff8f67a"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T07:34:16.117Z"
+    },
+    "OC-1797493559576-30F62C": {
+      "offchainId": "OC-1797493559576-30F62C",
+      "productId": "DEMO-1797493548495",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "ab039e4453475bfc540ddce5e28cec45",
+        "ciphertext": "dd88226a359daec7cd0d0b3141d86ff9a47eea4fea0e363be39057e277ffe60e0442b6c2865fa59d4f590dd0bc02de428f5e82632ad928cf650a67cd255cdff761d58d4070e7cf7e98ee79eba399fa415b25bccdd158894bca543ee61745f0f8fcbe03a461d8e7b132e17d4ce9972424"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T07:45:59.577Z"
+    },
+    "OC-1797493711074-6908D6": {
+      "offchainId": "OC-1797493711074-6908D6",
+      "productId": "DEMO-1797493699925",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "e03120ad42723887a3223d45701b0419",
+        "ciphertext": "51d667a0392f5f48039e33ddbb25055edde19c33580bf254361b6dffeb6edbc0a0e4a8ea46d930ce14799fee2746657eb4c71c9aa8bec4445c977ef85aaa2fe4b24e748396b1824f40b4da1e0fca0b56416772be78c856790c39636e36e0c951a2a7c6e2519bcff5d3bf87a2f90e9fd1"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T07:48:31.075Z"
+    },
+    "OC-1797494103924-5F74F4": {
+      "offchainId": "OC-1797494103924-5F74F4",
+      "productId": "DEMO-1797494093695",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "0b01a0fa7bc7a969f8bb80f9e24b9cf0",
+        "ciphertext": "19d0a48669ca891005e6cc361c465cf11fdb6617d842f64bf95afa101fd4ef1e71ae752406eec80994a3ce122a79fba87c3e24ab5e61e1f62a8402fd5cffe85eb8d5aa8334653d945cbd3458b250e9efcb509745370dfdc8f8822287c3fae14e778eef5b75c648f160fd44269d2d5372"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T07:55:03.925Z"
+    },
+    "OC-1797495203711-828F53": {
+      "offchainId": "OC-1797495203711-828F53",
+      "productId": "DEMO-1797495186301",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "8f76c2c0bf7dca5d1eef769dcf4aacd5",
+        "ciphertext": "159ef0d32efaf32aaf5effa2f0ddead9c25f47c1938b4c22b60a8db97282cf393284f45ea9b4f25e049db86f647d76a439fbbc39f7443df43345005da437a73d99d8dc6637ec556ddff8ad1b5be53b70cf97d1c5b463e5327c46de6d40c95f6d5b2cb974d85de2aefff39dacdcfe596c"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T08:13:23.711Z"
+    },
+    "OC-1797496092535-4930E3": {
+      "offchainId": "OC-1797496092535-4930E3",
+      "productId": "BUY-1797495850761",
+      "category": "跨境贸易合同",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "fec51880c4c25fcd2125b9920348c0d5",
+        "ciphertext": "941f24876b74d51b4c1f4392e2f83d0443aefbe362fcd24f0f04f228d9a1172a952263d9f6ecf0ab7a133feffbd2b49285a1af6571bc2b059c28f55e16ec9352f22ca80f5bf0e67d9c94416ac867ef08"
+      },
+      "summary": {
+        "desc": "智利车厘子冷链进口"
+      },
+      "dataHash": "6adea40dad959ee870abed542f989369d3f214d74e0680ba212cf8fa5b145ece",
+      "depositedAt": "2026-12-17T08:28:12.536Z"
+    },
+    "OC-1797496928578-6F25EC": {
+      "offchainId": "OC-1797496928578-6F25EC",
+      "productId": "DEMO-1797496914913",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "61cc1c9d3146f9b01b8244dadba0b9aa",
+        "ciphertext": "7c4705a7509f119021ceef35ff632eaa2600038eeea629172417bbad7e2b023dd89a5bb00532993a6de25e7cbf47c82a37c98fc3e123f669de440e84098649ebf046b9eabc34f3df77aab5f66bdc812334d126fb9d48ed5b9bb858fd59219cd6b6dad377bbae90c1036513660b6a9e99"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T08:42:08.578Z"
+    },
+    "OC-1797497935378-FE68B0": {
+      "offchainId": "OC-1797497935378-FE68B0",
+      "productId": "DEMO-1797497921751",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "ce1a18d7d153d4b0657d0b8a03d8c9d1",
+        "ciphertext": "8fd3c3d4af2d1428e7ab5857cfbf17c29db566ac95bca4da08828cf72a3a417825fe8ab82280ad79a63639424060224b87484d5032e68696d4e2d31ab51d284e653f556970e791caa256b08810268a47e7b4b848a1f1462e77008c330f7962ae6ce013173d539fc2d45d4e23bab21581"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T08:58:55.379Z"
+    },
+    "OC-1797498199237-A4B1A1": {
+      "offchainId": "OC-1797498199237-A4B1A1",
+      "productId": "DEMO-1797498180195",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "48c577861fbfa0aa276cc80a77c11009",
+        "ciphertext": "fb3ee166246aa8da49503c4f03a047afbe36eebec09510c4c88a05bb037dc9db9d79aef446a8f687452f919b25b4b832ceb6ac9d2420f4ced1111b7905ad2570905846df5766899ad980356da734d5a0a7cc93efaef23e13297f1ba8f3e25f60cc1b2592c330cae2582758991d128c57"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T09:03:19.237Z"
+    },
+    "OC-1797498663809-E44FF0": {
+      "offchainId": "OC-1797498663809-E44FF0",
+      "productId": "DEMO-1797498637604",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "d6afd6e498bc1b59932e7dbe47aee4c9",
+        "ciphertext": "7486e78c0fee8ba887d22312549313cf3d0094b7a83b37b0f01b342c63242eac9faa2eb79d0732514e4df2349b3669637140f613a896baf8dd63b3b5102aafa1b2d35bfd2e4acde5d9ce9e023270db2c0b7a9d575fc4c1af6557dcc617c923ad3589725711802b999be7ca6c2481fd3c"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-17T09:11:03.809Z"
+    },
+    "OC-1797575044122-D73155": {
+      "offchainId": "OC-1797575044122-D73155",
+      "productId": "DEMO-1797575016125",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "6909f15d8ce2dc909f33ccaedf6a5bbd",
+        "ciphertext": "1511db188898ac167eeee4e655a3a9cf08232413aa0f2439388b527883a381d9745bd8978da24e34233e7488a36c4b2fad0e2265e8575e761122d6136ee20110cbc5fc5f432354cc6c1bd75615ad7f3e77464116a72a52c011a08e0ed953669addee35a910b8714c6f870095346a0cd3"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-18T06:24:04.123Z"
+    },
+    "OC-1797575313583-36DC29": {
+      "offchainId": "OC-1797575313583-36DC29",
+      "productId": "DEMO-1797575292543",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "53e93d644d8c266e363f314f965971d4",
+        "ciphertext": "05675d9fcfdcaaca9c1cc1a2dc50f1b8e6d1eb03053fc179f9b71df6eb79367938230e25d745318bde4822a46ce156ad3d802edafa50e1a43b556a3576f2040292fa335751260d796dc022fe9777bdbb8f0485c8447e94a8353e8114cf23c1be1394bcc796c4321a791cf15295c73b9c"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-18T06:28:33.583Z"
+    },
+    "OC-1797575829996-3C055B": {
+      "offchainId": "OC-1797575829996-3C055B",
+      "productId": "DEMO-1797575811155",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "6acfdcdd289410571d9a3a1ed9d18869",
+        "ciphertext": "e44c95446080d57373817fced35d028e78ea99b65a4c1301eec1bc5418cc52517d06bc232ecf9c26606dfe83d3a120e973fc5291e1361ae07f4d2a2e990361a79cb782b3e8e8fa7d2ee843705b4b96528568c374677342fb602bd466c2b4ec0d5c1128b61d36a290fbfe4bca53d3400a"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-18T06:37:09.996Z"
+    },
+    "OC-1797577115241-218F06": {
+      "offchainId": "OC-1797577115241-218F06",
+      "productId": "DEMO-1797577086578",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "3972d307a6957cbe19bdbb7678268e15",
+        "ciphertext": "f4f18292eb6fc64be766880134f6d0829d0c117f4f9af2e818886683694bdb75e52f79313c55f3a211f965bd83a37cc513878c53c9b42c2e6157f5a7772d74e1c11c7c578bb5f0574259fab6807995f91f532341063d187ea16b624b3ee5e9245569c2b71f076164faae46db087b5557"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-18T06:58:35.242Z"
+    },
+    "OC-1797577489528-D1FA78": {
+      "offchainId": "OC-1797577489528-D1FA78",
+      "productId": "DEMO-1797577445468",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "38d7e8cf5ecd7edc7fd96af29b8b004d",
+        "ciphertext": "158937da2334ea0b07adafecc34ff7941726b632583141f2d1e6e7b94cc86556c08a9cf8ffd32ffdc3a6ee6162f31b6de81705ba8174528ac99141b7ee3d3e7ec9af3d03852099e2ecfbd0fb8d9137c46f517a8801333e9c9bab90a203c7d857cc22ea4a5413f58adc5fb852fbd70c9c"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-18T07:04:49.528Z"
+    },
+    "OC-1797669310950-4AD325": {
+      "offchainId": "OC-1797669310950-4AD325",
+      "productId": "DEMO-1797669286192",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "4336b16341a97caddf2c29bb7c5e7a94",
+        "ciphertext": "d163725d04111c7f6e84007a546fff8dec2b4fb95007a2fe43fcd5ce84ed7f332539e5dddec842c2388a22534281387c6b626236c4675dc17280cd7d3d3f47580ad843cb520a86407aefc8e9837ef6eb55447b93c2a0fa6c9ce735c5f7d9061643bbdf1f45ec84eb588db64972f91b4f"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-19T08:35:10.951Z"
+    },
+    "OC-1797669557484-9A0B8F": {
+      "offchainId": "OC-1797669557484-9A0B8F",
+      "productId": "DEMO-1797669537232",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "ccf3294ca340e40a3a69a5ffe7e03cfc",
+        "ciphertext": "8f0daae989688fb1776c0736297787705c2e97a6325e064c444d79e81f815b0a4d84766285d5632560940c20f687a73ced08b411fa4c71bba26d0786737f09095688768b9e57ffc7e1e29f6a94de799487c7ec20af7d941bbc54aa14ca482bb02a3f6c2aa75610688df4bab6980a23e6"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-19T08:39:17.484Z"
+    },
+    "OC-1797687657305-1CF74D": {
+      "offchainId": "OC-1797687657305-1CF74D",
+      "productId": "DEMO-1797687623023",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "9e4646985096ea867e16216b72c4205c",
+        "ciphertext": "568dcc0d42105184c55aaffb6b0a8798a4bc34165e42d70601f9417c7971b91d021af1155ce44f0588ed20c3c7d596ca8a96d7c338fd0260f3b105dbc7d415e680af6808b518242397a1b85c8bf4808eca560108caea3160b64621b4fc9968a86813098de3ee38e118656ee3b7df7fae"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-19T13:40:57.305Z"
+    },
+    "OC-1797688516903-03D36D": {
+      "offchainId": "OC-1797688516903-03D36D",
+      "productId": "DEMO-1797688489046",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "b66bbad3ef3cce30be0b57a706917986",
+        "ciphertext": "690b564b5eb54cbaf2392102953166d5438e3e28697130a43de3b3b754daf5a4afe1840db469d27fa74e09c6939e576a6b932908cc1436e045da135843c637018b4ffbea579b145f2449ccf2031def4e371970cd831866fefe3f5bdbc10e1ed808fdafdbfe96ebf4a4222bb998c9108d"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-19T13:55:16.903Z"
+    },
+    "OC-1797689408056-C2335A": {
+      "offchainId": "OC-1797689408056-C2335A",
+      "productId": "DEMO-1797689375617",
+      "category": "商业发票",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "d041fbd17f5d7410f8ab8d5af10d1d54",
+        "ciphertext": "76ef528ab8125e22ddd61dd4fdf318fcf2f724f9ebc911c84e9d5b09d065d84ffbb794f5f2e671b5530077df87ace2235c4a98ee39a5165b85f813b381ed8dfd9b7bf920f89b1231c58ae4c3c3215156350fc1431609b61878c6249d731fe8a7725b3db89feee77eda9c064cdc4c91fe"
+      },
+      "summary": {
+        "docType": "商业发票",
+        "currency": "USD"
+      },
+      "dataHash": "a42da803cbe63f708453b418b4d4d79f4d522e0d409da42a0068b94959097043",
+      "depositedAt": "2026-12-19T14:10:08.056Z"
+    },
+    "OC-1797816802949-22D0CC": {
+      "offchainId": "OC-1797816802949-22D0CC",
+      "productId": "FTZ-2026-566904",
+      "category": "跨境贸易合同",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "c42b1e7462469885131c065535f45b8d",
+        "ciphertext": "06a254792b17ddd175ec5497ffceeab3864f42d8a1e9bc9ba1eb92c3af7fe516c81e8ea703d991fbb8c1d2bc529655ca1eb628fc7be089cf37eea7ae70b1bb2446c0cd2d8476c7f08802a249e4e1e163"
+      },
+      "summary": {
+        "desc": "智利车厘子冷链进口"
+      },
+      "dataHash": "6adea40dad959ee870abed542f989369d3f214d74e0680ba212cf8fa5b145ece",
+      "depositedAt": "2026-12-21T01:33:22.949Z"
+    },
+    "OC-1797816807269-66D74F": {
+      "offchainId": "OC-1797816807269-66D74F",
+      "productId": "FTZ-2026-566904",
+      "category": "跨境贸易合同",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "76792ca635d288dad8df0278c78f7b5a",
+        "ciphertext": "c7952c212296ff8c2c624c1845a795ccf468c8846b691cefdf73e2e13691b245802127d7aac5e794c8f608c384a1c5d7878b75e487736d87c4dacff28df693e5379bcf52c6993f28391d0504307dddc8"
+      },
+      "summary": {
+        "desc": "智利车厘子冷链进口"
+      },
+      "dataHash": "6adea40dad959ee870abed542f989369d3f214d74e0680ba212cf8fa5b145ece",
+      "depositedAt": "2026-12-21T01:33:27.270Z"
+    },
+    "OC-1797823298293-E41169": {
+      "offchainId": "OC-1797823298293-E41169",
+      "productId": "FTZ-2026-804864",
+      "category": "跨境贸易合同",
+      "payload": {
+        "alg": "SM4-CBC",
+        "iv": "4a24d1c2f1ae9ec0e215923349267539",
+        "ciphertext": "59243d797eb6acd4cdf2a6b294c8c29d0c00a00cce362b4087d778a7452dd6b5750a672b896ea90c6e8156fbb84ebdd04b290b472d4e589ff5a8c9d38cecb88cb5f9f87c30c7939aceef378e461dc475"
+      },
+      "summary": {
+        "desc": "智利车厘子冷链进口"
+      },
+      "dataHash": "6adea40dad959ee870abed542f989369d3f214d74e0680ba212cf8fa5b145ece",
+      "depositedAt": "2026-12-21T03:21:38.294Z"
+    }
+  }
+}

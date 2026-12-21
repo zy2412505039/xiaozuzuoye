@@ -1,0 +1,310 @@
+{
+  "blocks": [
+    {
+      "hash": "94fd8ddd506ba87fb1dbcb45983dffcf4f8c1a4a144d5b592b65cf819a33a70e",
+      "index": 0,
+      "timestamp": "2026-01-01T00:00:00.000Z",
+      "transactions": [],
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "merkle": "1ab21d8355cfa17f8e61194831e81a8f22bec8c728fefb747ed035eb5082aa2b",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "producer": "node-supplier",
+      "signature": "2841e98c3953a1c2a779dd8f201fad599278c707747edb4fc586c0bfcf95d73e"
+    },
+    {
+      "hash": "ea04244fe730c42b406961563c6148785da18fe22b0c58551d1cbdf7eab60ab6",
+      "index": 1,
+      "timestamp": "2026-12-19T13:54:47.494Z",
+      "transactions": [
+        {
+          "hash": "d8434067a67daecb63adfd8b7fd3c0d6e2b42569314731355ed071317558c59f",
+          "contract": "traceability",
+          "method": "contractRegister",
+          "params": {
+            "name": "traceability",
+            "version": "2.0.0",
+            "engine": "wasm",
+            "code": "AGFzbQEAAAABBwFgAn9/AX8DAgEABQMBAAEHEAIDcnVuAAAGbWVtb3J5AgAKCQEHACAAIAFqCw==",
+            "codeHash": "38f41ee8b37ed018849481ae22d979802fdcf5135d9e583b18bd22cf44541f87",
+            "note": "WASM 风险评分合约 v2",
+            "signatures": [
+              {
+                "voter": "node-supplier",
+                "signature": "3045022100c1b89093439f308e45d5e2d2f2cdedfc83d02e2db3d74ad12eb51cb01b439f7c02201c87516b7d0dbfa396d47745bd29a2798999d4009999ea2bea45b4d9cca63071"
+              },
+              {
+                "voter": "node-logistics",
+                "signature": "3046022100cdcd7de68ab82008db3678f13be5f020e50e67ce2e33cd0cde3399c263cb29d9022100ca7465e0a4645a81c2c0544526abc304eea3ba399f6bda0a28eae065ec5973e3"
+              },
+              {
+                "voter": "node-customs",
+                "signature": "3045022063bff2f969515e3be9e49753883b82c110ffb4aed6c8cb4143a9cf9a95ea80b5022100800031cbf932421f5f7d825b12258907634597391caadd8b0e2314796499e223"
+              },
+              {
+                "voter": "node-regulator",
+                "signature": "3045022025a043b7c67824e49f69622a7116e799c781127564696438fc8c20d0aa7fca5b0221008a469214ee5775ba0056e6b7bcb089fa2d2df5db8da2ca19dd07746050ce2d3c"
+              },
+              {
+                "voter": "node-exporter",
+                "signature": "3045022100f55439bde4a143f056f23abda2ee7ae93e2dc03f16a5f459b573f3c7fd87a066022075cfa05c15f460db6ffbbeb2cd972a5075690b159f398253a9d4a677c5063132"
+              }
+            ]
+          },
+          "caller": "node-regulator",
+          "nonce": 1797688552587,
+          "timestamp": "2026-12-19T13:54:47.485Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+          "signature": "304402204ec0a57a080c31b496ec5cc575d24ec9368907b2a611c177fd843ffed5c93c6602201641d9ea70a4a944a5a7f2ab31e8612c6052bc632001e4fe89e579f8e29cc274"
+        }
+      ],
+      "prevHash": "94fd8ddd506ba87fb1dbcb45983dffcf4f8c1a4a144d5b592b65cf819a33a70e",
+      "merkle": "d8434067a67daecb63adfd8b7fd3c0d6e2b42569314731355ed071317558c59f",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "producer": "node-regulator",
+      "signature": "3044022045a3ced145a5e9a56f4a52feb8805be128bbbf2b98f5f753d5d215aac2e8ad1102203617f43d9ce462fef0461cbe3a3691ccb1c61837ae422b54a5e60c2b228fe990"
+    },
+    {
+      "hash": "dcbf9faec5a1dc7c54102ca1254bb7c6b251ef145b62bad8957ed877afb7fd93",
+      "index": 2,
+      "timestamp": "2026-12-19T13:54:47.521Z",
+      "transactions": [
+        {
+          "hash": "5709bbc8aa3f7ce31a1ae10f32d2bcb3f6c4f975a0773757f00dced049d11bcf",
+          "contract": "traceability",
+          "method": "contractActivate",
+          "params": {
+            "versionKey": "traceability@2.0.0",
+            "note": "激活 WASM 版本",
+            "signatures": [
+              {
+                "voter": "node-supplier",
+                "signature": "304602210080171cf9980081042c9c3b7d76c57992cb3d21bc15ab2c36172e75d8d0f28c96022100c4def3a1c85c8294cfee90843d8f80331faabad351ae32d7a35c4e7270205301"
+              },
+              {
+                "voter": "node-logistics",
+                "signature": "3045022004c5ca9a5f893680c1e13ed68a8c2bfa1152982f56b7eec69ef879f034b39a88022100de9cf97190594d9d70a7f8c3772082d0f0e992558b463a8882745e0b41a1597d"
+              },
+              {
+                "voter": "node-customs",
+                "signature": "3045022100929f05045fb3e6652f0699da28c16c74b7fa092a23fb915588e1c159ed54e7910220746db50e30b2b05141e708b0b0426594ffaefa88f40f36563ba3a9dd03a0101c"
+              },
+              {
+                "voter": "node-regulator",
+                "signature": "304502205f0c54728fdee78e24105637656eb9dfd5b1748379dd11d5035cc78c77b2dbe7022100efea838ebb65cbec111ee290ed7c7fe97a936da84b0cd32b7b9f2ee700315235"
+              },
+              {
+                "voter": "node-exporter",
+                "signature": "3045022100a60ec4d9180eef7e882db6d9d6303cc7b1a87098b9e0444669dc80d312743fff02207749fa6b5e726f7d726974f70fa313ec245519894d00e16f2e3b9c3664354e8d"
+              }
+            ]
+          },
+          "caller": "node-regulator",
+          "nonce": 1797688539843,
+          "timestamp": "2026-12-19T13:54:47.514Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+          "signature": "3045022100a76aea145187da36611e6e3260cd0b19331096c90a5edc729bcbbf1a1ef1fb93022061b865e9e7dda881340f8207da95d84bf8d181561b13256d56890f9ddd3e641f"
+        }
+      ],
+      "prevHash": "ea04244fe730c42b406961563c6148785da18fe22b0c58551d1cbdf7eab60ab6",
+      "merkle": "5709bbc8aa3f7ce31a1ae10f32d2bcb3f6c4f975a0773757f00dced049d11bcf",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "producer": "node-regulator",
+      "signature": "3045022100ae978fed6870991632ff333f2884d615da7650c5c23f710c5cb712af2b7ee3a2022058fdfe2cfe8281bd54c2a06e119a9b70c675107c97474901bd23d7256e1e8410"
+    },
+    {
+      "hash": "79da121579f9c49a243ce7341b0d9dd8f9279dcbca3bc8df28ea51389f05f772",
+      "index": 3,
+      "timestamp": "2026-12-19T13:54:47.537Z",
+      "transactions": [
+        {
+          "hash": "c130bb9fe0bfb36c210249e59441c865c56693f399c61b77809336e39c9c19ae",
+          "contract": "traceability",
+          "method": "contractCall",
+          "params": {
+            "args": [
+              7,
+              11
+            ]
+          },
+          "caller": "node-regulator",
+          "nonce": 1797688519112,
+          "timestamp": "2026-12-19T13:54:47.535Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+          "signature": "30440220227988db2d7020f85072344facacf425aaa2a252a7e244d7cc587556a8633ad502205fca19aac8c30296614f084f440ad17b44393a4487ea13ab555befec80ecfbd2"
+        }
+      ],
+      "prevHash": "dcbf9faec5a1dc7c54102ca1254bb7c6b251ef145b62bad8957ed877afb7fd93",
+      "merkle": "c130bb9fe0bfb36c210249e59441c865c56693f399c61b77809336e39c9c19ae",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "producer": "node-regulator",
+      "signature": "3045022100e64d17b12d142c1e4adb854791ea21f7d0e3e261260970d11f2e00234fe565dd022053f7a0f34e575c309cc29862ecb2d5e216d7633ab6791947b6c9cfcee68b0276"
+    },
+    {
+      "hash": "a1960cf441251ebb020beebd5ff8e4cdf42842e3aebab1ef134830666a4f3b03",
+      "index": 4,
+      "timestamp": "2026-12-19T13:54:47.557Z",
+      "transactions": [
+        {
+          "hash": "10045c5fd52cab1f61d03fb8c6a26ad27975b21b8151ffb1109aeeda651036aa",
+          "contract": "traceability",
+          "method": "contractFreeze",
+          "params": {
+            "versionKey": "traceability@2.0.0",
+            "note": "冻结演示",
+            "signatures": [
+              {
+                "voter": "node-supplier",
+                "signature": "304502210094419da96dd6ca8622166b2e4f1745a40c2aa78a64ec8965c83195c26ec131eb0220284348dfdf23782b2cbfc7401b695bcafdbb4422d896c49249fbd77cfb1ee21f"
+              },
+              {
+                "voter": "node-logistics",
+                "signature": "304402206fa68f09ae262de7af5449e8e2d3a00e9b1ccdad6fd84db2875134d0743740360220591f0a5cc5f510d26fe91d0ac5107fddf0a2a284c112be7c368fe09a6ff0088c"
+              },
+              {
+                "voter": "node-customs",
+                "signature": "3046022100d11ffa4e7c935e3ebd2155353753ca87455a6ecab5be683267302ba57af7d76a022100a3ecdf5cd050d5965d713ba0e36ea11083eb8571d4b411137ea00cb921734dd0"
+              },
+              {
+                "voter": "node-regulator",
+                "signature": "3045022100d3e4b95cced0a8e6b95932235a92a09fe3548a7189181361895204785ac07903022004423883d56441ac83368c91d0e8c20dcaf194e4e6a2c7866797641386ef945f"
+              },
+              {
+                "voter": "node-exporter",
+                "signature": "3046022100ac4b058091e96b82cd03e4433264df6354154590b99d2db2c4ed8919955179370221008b1174ec765ec511061cddb0ed6c6cd9d863927ca39282af35826441554fa607"
+              }
+            ]
+          },
+          "caller": "node-regulator",
+          "nonce": 1797688544683,
+          "timestamp": "2026-12-19T13:54:47.550Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+          "signature": "304402207f25da10f6bd58b7c548d0ea158569d27bc9e0fddc623b55b04d173e77e7d01a02206cff1671573e8c4c5d1b6178cadfde3a23c38e3653d1d1ccea64945910f3ddf0"
+        }
+      ],
+      "prevHash": "79da121579f9c49a243ce7341b0d9dd8f9279dcbca3bc8df28ea51389f05f772",
+      "merkle": "10045c5fd52cab1f61d03fb8c6a26ad27975b21b8151ffb1109aeeda651036aa",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "producer": "node-regulator",
+      "signature": "3045022100d1ad77160497b6e829afef1dd9fe36836aef5caca8475b3a4a3eeb7379f9663a022032d6c06b3bf9d7d20e8fa464ae12786bad8b6fed083d0f659f8dadba2b3f539f"
+    },
+    {
+      "hash": "95b318c331d0e48c08d031c6e9a3e9476dbe8fc5fb181db4e8b48b7dd8a2c616",
+      "index": 5,
+      "timestamp": "2026-12-19T13:54:47.598Z",
+      "transactions": [
+        {
+          "hash": "07b4c5a4f3a1aa5926b29685a421f112ac1b9333409950dbd0c4b8d3ce3e1fcf",
+          "contract": "traceability",
+          "method": "oracleSubmit",
+          "params": {
+            "record": {
+              "sourceId": "CNAS-INSPECTION-LAB",
+              "subjectType": "PRODUCT",
+              "subjectId": "GOV-TEST-001",
+              "claim": "QUALITY_RESULT",
+              "value": "合格",
+              "unit": "",
+              "ts": "2026-12-19T13:54:47.593Z",
+              "nonce": "n-001",
+              "signature": "3044022044aed355b8232f1970fac33817b252df39ec10a0b8c618568f39cfd58619756002200b3a1466c90379b965d15e1393f2c272c545fa45078aeb70cfe260c5b11570be"
+            }
+          },
+          "caller": "node-regulator",
+          "nonce": 1797688492600,
+          "timestamp": "2026-12-19T13:54:47.596Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+          "signature": "3045022100cd5700bdc0b4db7c0977e6dadac453c2fedfa669f9af580c1b1ba57d13ba2d55022031d69f9a6a19f9e34a11b250417b8cef423555edc8543ad32aa927ccc92c38b9"
+        }
+      ],
+      "prevHash": "a1960cf441251ebb020beebd5ff8e4cdf42842e3aebab1ef134830666a4f3b03",
+      "merkle": "07b4c5a4f3a1aa5926b29685a421f112ac1b9333409950dbd0c4b8d3ce3e1fcf",
+      "stateRoot": "11de75b2adb09335af89a3cb35eeceba3a6b6e6690779f3302869485e4d46dcb",
+      "producer": "node-regulator",
+      "signature": "30460221008074e6a33653e8bce509d54eab416b29106754404c1611e8b0c813e3931d0aab022100a9fd822aa630ec3c1c282cddbb1a4e8888dae24032a029318d3fe41ea2b25f70"
+    },
+    {
+      "hash": "2bb5f3cfc82c2371d66ab51cd9fb82f71ed5597ca5dcd02e9919ba8d4cfccaf8",
+      "index": 6,
+      "timestamp": "2026-12-19T13:54:47.617Z",
+      "transactions": [
+        {
+          "hash": "9a81e851f5ed835311087960e6eb8bd4b362f4937df0e6210ad3b654dbe3afd8",
+          "contract": "traceability",
+          "method": "registerProduct",
+          "params": {
+            "productId": "GOV-TEST-001",
+            "name": "预言机锚定测试商品"
+          },
+          "caller": "node-supplier",
+          "nonce": 1797688499685,
+          "timestamp": "2026-12-19T13:54:47.616Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEhgZB1z/2u49gCq7j54fSo/jQrV+H\nsQRg7XUOBA357j5L0WQtiPyxB3JmC0Vsm1U/92uBbM2mqmdRBzL4rIh4vg==\n-----END PUBLIC KEY-----\n",
+          "signature": "30450220304cbcc8adb6c6462b2156fe9889c8b1fd894e37f54755a410b36f319f719e9d022100bd115916783bcf74d673981782c531f7308d1452f181d18c81e58aa141e90b17"
+        }
+      ],
+      "prevHash": "95b318c331d0e48c08d031c6e9a3e9476dbe8fc5fb181db4e8b48b7dd8a2c616",
+      "merkle": "9a81e851f5ed835311087960e6eb8bd4b362f4937df0e6210ad3b654dbe3afd8",
+      "stateRoot": "a4ced9229b922cddfb611a2c1ac2e18067550667effefe6d46bd17e90cb9940d",
+      "producer": "node-regulator",
+      "signature": "3045022100d182f52cd9f77518cc19d405fd7f14b28f7f133c9e645ec7862f4f801af6bc0d022060058edca5c410e6c43072f74fcc3511090c35a6b8fce3a78b6e0ed25ea71f20"
+    },
+    {
+      "hash": "290b3ccc6ed251b32be3e05b7f5a98d72f839e536a2facc58dcc7c7a5b8e67f1",
+      "index": 7,
+      "timestamp": "2026-12-19T13:54:47.634Z",
+      "transactions": [
+        {
+          "hash": "061d2ed04d47487a988b5b4c44990632f323f0b98fdf4177667c9440fe52142c",
+          "contract": "traceability",
+          "method": "addQualityReport",
+          "params": {
+            "productId": "GOV-TEST-001",
+            "data": {
+              "result": "合格"
+            },
+            "oracleRef": "482d2185bc1dab5f2f10418a407d5fb1944f8d046ea14cd68b18760e0d6aada7"
+          },
+          "caller": "node-supplier",
+          "nonce": 1797688563609,
+          "timestamp": "2026-12-19T13:54:47.633Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEhgZB1z/2u49gCq7j54fSo/jQrV+H\nsQRg7XUOBA357j5L0WQtiPyxB3JmC0Vsm1U/92uBbM2mqmdRBzL4rIh4vg==\n-----END PUBLIC KEY-----\n",
+          "signature": "30460221009bf89431c6c4ea12df27a98ff1b72377e7ddba8d30a62d36f33eaca57f3ac185022100d8b0eda2d14eac628f5a0a451c017420f51ecdad6265814a82d51e8fd67b7ca9"
+        }
+      ],
+      "prevHash": "2bb5f3cfc82c2371d66ab51cd9fb82f71ed5597ca5dcd02e9919ba8d4cfccaf8",
+      "merkle": "061d2ed04d47487a988b5b4c44990632f323f0b98fdf4177667c9440fe52142c",
+      "stateRoot": "1f329b221f58d5150941f6f7c24c8ace2db0c42ab08ee526be4d5ad5916ca800",
+      "producer": "node-regulator",
+      "signature": "3046022100a44525647c10fb4bf761a444d56c1e6f6ad19e899f1d11eeebb5404de8def1a7022100bf1e12c4d547dc8cfc525e77df2fcf80ab252ce58965a6ab1770701f69c6e4b5"
+    },
+    {
+      "hash": "6974bfc894c701fe12d043fba764bdf1aa2ed3006eea3a4fafd5c92ad3d5cf0c",
+      "index": 8,
+      "timestamp": "2026-12-19T13:54:47.649Z",
+      "transactions": [
+        {
+          "hash": "33cac40c977831a2b3ff162b9f8bd8863e0cec11e51c73ad3e35652f724ad42e",
+          "contract": "traceability",
+          "method": "addQualityReport",
+          "params": {
+            "productId": "GOV-TEST-001",
+            "data": {
+              "result": "合格"
+            },
+            "oracleRef": "75c7b3aa9a7afba9421a7a8de696bfdc1f68399ca7cc32ecab9ae051991cf6bb"
+          },
+          "caller": "node-supplier",
+          "nonce": 1797688567583,
+          "timestamp": "2026-12-19T13:54:47.648Z",
+          "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEhgZB1z/2u49gCq7j54fSo/jQrV+H\nsQRg7XUOBA357j5L0WQtiPyxB3JmC0Vsm1U/92uBbM2mqmdRBzL4rIh4vg==\n-----END PUBLIC KEY-----\n",
+          "signature": "3045022028f84a2e5d6f1e8cbdcb954bef77ab60ed086606ed65ce31c5be00eb4769ef1b022100f51763cffefead4f2ee67bf6322175f8df7fe69e66b8d82279aef2a7c307a2cf"
+        }
+      ],
+      "prevHash": "290b3ccc6ed251b32be3e05b7f5a98d72f839e536a2facc58dcc7c7a5b8e67f1",
+      "merkle": "33cac40c977831a2b3ff162b9f8bd8863e0cec11e51c73ad3e35652f724ad42e",
+      "stateRoot": "1f329b221f58d5150941f6f7c24c8ace2db0c42ab08ee526be4d5ad5916ca800",
+      "producer": "node-regulator",
+      "signature": "304402203ac79bccdb11901e4b1518c5fea3c6069c33cea2fef52ca8721ee601e8a18e2802204e3c70eb40286de9dc8bba44fd3503165413d48da38c5a1bfa54ca18af6a8c11"
+    }
+  ]
+}

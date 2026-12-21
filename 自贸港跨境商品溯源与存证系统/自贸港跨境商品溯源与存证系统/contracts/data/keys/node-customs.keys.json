@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-customs",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE5nNsn3NxoiPCr8M3mxQmQUJjvmAC\nhmyKd4doEV1yU0nu/qLKRiVOY73lLod6ck2b9LZeUdHgTsJkZ4lW3HP7SQ==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQglGa+hYnzgW4DhMfN\nFWajHdQ14uxaUYYg7p1hJ3gKMvahRANCAATmc2yfc3GiI8KvwzebFCZBQmO+YAKG\nbIp3h2gRXXJTSe7+ospGJU5jveUuh3pyTZv0tl5R0eBOwmRniVbcc/tJ\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}

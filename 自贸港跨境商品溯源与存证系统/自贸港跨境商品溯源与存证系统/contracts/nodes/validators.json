@@ -1,0 +1,67 @@
+{
+  "chainId": "ftz-trace-chain-2026",
+  "chainName": "自贸港跨境商品溯源联盟链",
+  "consensus": "PBFT（三阶段投票 + 3f+1 容错 + 完整视图切换/检查点）+ SM2/SM3 国密 + 状态根校验",
+  "consensusMode": "pbft",
+  "viewChangeTimeoutMs": 6000,
+  "blockIntervalMs": 1200,
+  "checkpointInterval": 5,
+  "validators": [
+    {
+      "id": "node-supplier",
+      "name": "晨曦跨境食品供应商节点",
+      "role": "supplier",
+      "roleLabel": "供应商",
+      "url": "http://127.0.0.1:7101",
+      "port": 7101
+    },
+    {
+      "id": "node-logistics",
+      "name": "自贸港国际冷链物流节点",
+      "role": "logistics",
+      "roleLabel": "物流承运商",
+      "url": "http://127.0.0.1:7102",
+      "port": 7102
+    },
+    {
+      "id": "node-customs",
+      "name": "海口海关监管节点",
+      "role": "customs",
+      "roleLabel": "海关",
+      "url": "http://127.0.0.1:7103",
+      "port": 7103
+    },
+    {
+      "id": "node-regulator",
+      "name": "自贸港市场监督管理局节点",
+      "role": "regulator",
+      "roleLabel": "监管机构",
+      "url": "http://127.0.0.1:7104",
+      "port": 7104
+    },
+    {
+      "id": "node-exporter",
+      "name": "自贸港跨境出口贸易商节点",
+      "role": "exporter",
+      "roleLabel": "出口商",
+      "url": "http://127.0.0.1:7105",
+      "port": 7105
+    },
+    {
+      "id": "node-buyer",
+      "name": "境外采购买家节点",
+      "role": "buyer",
+      "roleLabel": "买家",
+      "url": "http://127.0.0.1:7106",
+      "port": 7106
+    },
+    {
+      "id": "node-warehouse",
+      "name": "自贸港保税仓储运营节点",
+      "role": "warehouse",
+      "roleLabel": "仓储方",
+      "url": "http://127.0.0.1:7107",
+      "port": 7107
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "proposals": [
+    {
+      "id": "gov-mxr9829p-msro",
+      "op": "contractRegister",
+      "params": {
+        "name": "traceability",
+        "version": "2.1.506684",
+        "engine": "wasm",
+        "code": "AGFzbQEAAAABBwFgAn9/AX8DAgEABQMBAAEHEAIDcnVuAAAGbWVtb3J5AgAKCQEHACAAIAFqCw==",
+        "codeHash": "38f41ee8b37ed018849481ae22d979802fdcf5135d9e583b18bd22cf44541f87",
+        "note": "治理面板发起：演示 WASM 合约版本"
+      },
+      "note": "自动测试：注册演示 WASM 版本",
+      "createdBy": "自贸港市场监督管理局（regulator）",
+      "createdAt": "2026-12-17T07:45:06.685Z",
+      "status": "executed",
+      "signatures": [
+        {
+          "voter": "node-supplier",
+          "signature": "304502206214ab126ec2698fc393fe77165288b23605560549472a3fe09dc1547e5aa4a3022100ef460c19e2fe7c2543cd33c9e1418f95073742910fb59d53c3d46eb984929568",
+          "at": "2026-12-17T07:45:06.692Z"
+        },
+        {
+          "voter": "node-logistics",
+          "signature": "30440220782fa5844c481760bfdfd43593f0638957291ff57dcb4f08fab51f178183c825022008b62fdc2059e66807027bf3ad36c7c1b6cefa6002252d1832ff7c43f7c92487",
+          "at": "2026-12-17T07:45:06.698Z"
+        },
+        {
+          "voter": "node-customs",
+          "signature": "304502202a2f3b4c8be94b4cc5207920719d202d90a76520c9b8028419055e9c51f54c58022100e28bafb4e9967b8c65da55c6f456d01485b8122fd0d3e4b847a82f8fde904939",
+          "at": "2026-12-17T07:45:06.704Z"
+        },
+        {
+          "voter": "node-regulator",
+          "signature": "304602210085d9ca45a94d21012ff062ffc9f70263ba2454a61c8a26b05df52c90d4dc548d0221008447a218991deaad89331191366060c72dfee2b984fe5176dd2ebecb3a7d7ce1",
+          "at": "2026-12-17T07:45:06.710Z"
+        },
+        {
+          "voter": "node-exporter",
+          "signature": "3045022100a439c620b00d38ab1fc44b3d90e0e8c0734e2834121b2b1b32662a52bc9e14700220094b3efa1bdf045a69a7281c0bc98b7473c6d5bc747c5751b2e341fa01261669",
+          "at": "2026-12-17T07:45:06.720Z"
+        },
+        {
+          "voter": "node-buyer",
+          "signature": "304502206fc975882a2787bfef927a5639bfc7ff579ad4cdf78ed71f5511b9fc7c16b61702210089fd16580b9e2fc92a2f9a3e939806e1e485abe8685b91a2aea6c2a21f9646ca",
+          "at": "2026-12-17T07:45:06.720Z"
+        },
+        {
+          "voter": "node-warehouse",
+          "signature": "3044022003fd2b314cb6040148430c92ddca4567bc3daddd24c67267b51c75c841f38c670220080bab14e88574a6a81c7fa84bd0dc94939848b63fd25a8d71a872df9d077fdc",
+          "at": "2026-12-17T07:45:06.721Z"
+        }
+      ],
+      "txHash": "3f54825de169008f0af7269f0dad6eb1db03f8aaee15c2a2c9fe234d7a456a3d",
+      "blockIndex": 367,
+      "executedAt": "2026-12-17T07:45:07.814Z",
+      "error": null
+    },
+    {
+      "id": "gov-mxrcaqw6-wk6c",
+      "op": "contractRegister",
+      "params": {
+        "name": "traceability",
+        "version": "2.9.670754",
+        "engine": "wasm",
+        "code": "AGFzbQEAAAABBwFgAn9/AX8DAgEABQMBAAEHEAIDcnVuAAAGbWVtb3J5AgAKCQEHACAAIAFqCw==",
+        "codeHash": "38f41ee8b37ed018849481ae22d979802fdcf5135d9e583b18bd22cf44541f87",
+        "note": "authz 正向验证：注册但不激活"
+      },
+      "note": "",
+      "createdBy": "自贸港市场监督管理局（regulator）",
+      "createdAt": "2026-12-17T09:11:10.758Z",
+      "status": "executed",
+      "signatures": [
+        {
+          "voter": "node-supplier",
+          "signature": "3045022100b6e165bac3ceca61ebafca8bd98fc8c7bdc1892f81f9f6d8be69d5e6b12a8dda0220642b8ff1f5c242718816a8c669b3c2466cf2e726413fecaf0ea8e2edaddcede2",
+          "at": "2026-12-17T09:11:10.766Z"
+        },
+        {
+          "voter": "node-logistics",
+          "signature": "30460221009d65dbfcdf28ce2d7bdf25de04253673404dee41de4f9a562adb6986294ffe64022100cd4ec36505a18d1f843c19a0b6bbe9733d754646f6edde025264a0090f477338",
+          "at": "2026-12-17T09:11:10.767Z"
+        },
+        {
+          "voter": "node-customs",
+          "signature": "3046022100a9fa0e4fe784e04ab4d03a6ce866fdceaeb948756c5215740ae5f864d074ae92022100aee6d605f4e3791d1d7a05d199523bfc0baf8846fff53d81a4a2bf886aa6251d",
+          "at": "2026-12-17T09:11:10.768Z"
+        },
+        {
+          "voter": "node-regulator",
+          "signature": "30450220088bd19caed89e7ce147698d00b364e6a3a82dd77d05d05574854d749b13d08d022100d142bb13f96ce65a3838bde4cdbf10f0446ae9633e95d7fafff422d2493ef871",
+          "at": "2026-12-17T09:11:10.769Z"
+        },
+        {
+          "voter": "node-exporter",
+          "signature": "30450220677082543ebc15c55da9f04299c421d8b9a4d7e964144252d614f17f5cf3f8ac022100bf32386a60d919ad654b0daba3be9529d0338a022f1ba5ca78077f6f558d35e5",
+          "at": "2026-12-17T09:11:10.769Z"
+        },
+        {
+          "voter": "node-buyer",
+          "signature": "304502210098b9c08598b6ce0355dfb808402593164cb4767022e4387d8bf03f8609e353d502203a677f042a274f9483ba8d7c155b62d6ba0edfb4cbd76d14560728e38ffc3b47",
+          "at": "2026-12-17T09:11:10.770Z"
+        },
+        {
+          "voter": "node-warehouse",
+          "signature": "3046022100a4b762849f10f29d43f6c315968f787e6caa8b93ffb482d9ee536f239dfb86840221009ccebca263803cad2f5e038c6c72b2b90cf7feb12b256f79f26bb118f2ddc569",
+          "at": "2026-12-17T09:11:10.771Z"
+        }
+      ],
+      "txHash": "6238d7f7ee9c421aa06ad7593b9339a18279b7fe73865a3027f1dcb58b56a81f",
+      "blockIndex": 675,
+      "executedAt": "2026-12-17T09:11:12.199Z",
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.logs/
+contracts/data/ledger/
+# 联盟共享隐私密钥与本机令牌密钥（首次运行自动生成，禁止提交）
+contracts/nodes/privacy-key.json
+backend/data/.runtime/

@@ -1,0 +1,172 @@
+{
+  "chainId": "ftz-trace-chain-2026",
+  "chainName": "自贸港跨境商品溯源联盟链",
+  "consensus": "PBFT（三阶段投票 + 3f+1 容错 + 完整视图切换/检查点）+ SM2/SM3 国密 + 状态根校验",
+  "consensusMode": "pbft",
+  "viewChangeTimeoutMs": 6000,
+  "blockIntervalMs": 1200,
+  "checkpointInterval": 5,
+  "validators": [
+    {
+      "id": "node-supplier",
+      "name": "晨曦跨境食品供应商节点",
+      "role": "supplier",
+      "roleLabel": "供应商",
+      "url": "http://127.0.0.1:7101",
+      "port": 7101,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEhgZB1z/2u49gCq7j54fSo/jQrV+H\nsQRg7XUOBA357j5L0WQtiPyxB3JmC0Vsm1U/92uBbM2mqmdRBzL4rIh4vg==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-B906C6DAEF32E42C",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-supplier",
+        "role": "supplier",
+        "roleLabel": "供应商",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEhgZB1z/2u49gCq7j54fSo/jQrV+H\nsQRg7XUOBA357j5L0WQtiPyxB3JmC0Vsm1U/92uBbM2mqmdRBzL4rIh4vg==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "304502206168b0df99bf3ae6e57bf6af4670ffa574327e9ddb558e8cb957d483dd954c560221008062717bd9022eb3ace6464e0194c8b2be3839e266ea424d6610d8aea121f833"
+      }
+    },
+    {
+      "id": "node-logistics",
+      "name": "自贸港国际冷链物流节点",
+      "role": "logistics",
+      "roleLabel": "物流承运商",
+      "url": "http://127.0.0.1:7102",
+      "port": 7102,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEsgEc/rwv9ooUmBLXmNAadR0i/IMp\ndMbK+60Q0ymTqKEjpe5pt/3OspLEDZAAWbO+7tcuN0O9I6EQOEMIzczj7Q==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-A30DD3B0D1D1A372",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-logistics",
+        "role": "logistics",
+        "roleLabel": "物流承运商",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEsgEc/rwv9ooUmBLXmNAadR0i/IMp\ndMbK+60Q0ymTqKEjpe5pt/3OspLEDZAAWbO+7tcuN0O9I6EQOEMIzczj7Q==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "3046022100a75d5b3538cf5cc46933a855133f219b063bfb98b5dbf65a7bf1807bbb2a0afe022100c4d782d50764913e0b3a7945fa98a4acd7328d52224b474ab362540cd8c90d1c"
+      }
+    },
+    {
+      "id": "node-customs",
+      "name": "海口海关监管节点",
+      "role": "customs",
+      "roleLabel": "海关",
+      "url": "http://127.0.0.1:7103",
+      "port": 7103,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE5nNsn3NxoiPCr8M3mxQmQUJjvmAC\nhmyKd4doEV1yU0nu/qLKRiVOY73lLod6ck2b9LZeUdHgTsJkZ4lW3HP7SQ==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-61503445519E18F3",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-customs",
+        "role": "customs",
+        "roleLabel": "海关",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE5nNsn3NxoiPCr8M3mxQmQUJjvmAC\nhmyKd4doEV1yU0nu/qLKRiVOY73lLod6ck2b9LZeUdHgTsJkZ4lW3HP7SQ==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "3046022100c32c2bbab7859cc4c583cc4f1263658253a2123cde4d96be15a1ac2442d1254a022100f7d5143d1e9a679419e2d4bcb68e739b2819ba35d1aa523c91d3c41f8acd5910"
+      }
+    },
+    {
+      "id": "node-regulator",
+      "name": "自贸港市场监督管理局节点",
+      "role": "regulator",
+      "roleLabel": "监管机构",
+      "url": "http://127.0.0.1:7104",
+      "port": 7104,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-47D039174869C846",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-regulator",
+        "role": "regulator",
+        "roleLabel": "监管机构",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAE1JPyqz7oa6RIrLmo5FD+l1EUVmxr\naldOH5Mmf12F2cvWUig4hKmuSqaCVw9ANygFp1YbxZOb+pyHHl500us3cQ==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "304402207c21c73001200e6a1b55a74f434c418dd1d466eae447f996a90f0fd12a311750022068880ebeee71fa5f7030173462f0828ff2350242bcfcac80c082c2eefe6e1597"
+      }
+    },
+    {
+      "id": "node-exporter",
+      "name": "自贸港跨境出口贸易商节点",
+      "role": "exporter",
+      "roleLabel": "出口商",
+      "url": "http://127.0.0.1:7105",
+      "port": 7105,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEu50N8hbSOQSfE/+CeqRfuz2DbnZl\nF+9I78DTJU/xW1jfhmZLcrYFtRLd0hSStP0btJUkJnpLLi/OLBmq0440Rw==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-D28AFF9DF25751B2",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-exporter",
+        "role": "exporter",
+        "roleLabel": "出口商",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEu50N8hbSOQSfE/+CeqRfuz2DbnZl\nF+9I78DTJU/xW1jfhmZLcrYFtRLd0hSStP0btJUkJnpLLi/OLBmq0440Rw==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "304502202d0e7efa768de946a1f9baad096d247d5e327ed0af820b2c0b7f2073d7970e10022100e2e8925c5f99816095fa3638c08696db891a931e3b02cceec267f4b3895c8b0a"
+      }
+    },
+    {
+      "id": "node-buyer",
+      "name": "境外采购买家节点",
+      "role": "buyer",
+      "roleLabel": "买家",
+      "url": "http://127.0.0.1:7106",
+      "port": 7106,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEpg5bky9Qp9pb47vC2y25Vzl9O/DS\nP+ajA1TkYK6Tvh6VrYHWlkN1rV7sDqzZXwKwbhNMHK8d/XoKiDVTXTGaRA==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-34834681FFC03849",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-buyer",
+        "role": "buyer",
+        "roleLabel": "买家",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEpg5bky9Qp9pb47vC2y25Vzl9O/DS\nP+ajA1TkYK6Tvh6VrYHWlkN1rV7sDqzZXwKwbhNMHK8d/XoKiDVTXTGaRA==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "30440220579ac7ce87bc3c07c5a0135dece661f3b504fc8001ced156ae049c0c3231aee80220378714f494299e434d339dd8130441e296a4495ffce78a7ae829e6ea627d1617"
+      }
+    },
+    {
+      "id": "node-warehouse",
+      "name": "自贸港保税仓储运营节点",
+      "role": "warehouse",
+      "roleLabel": "仓储方",
+      "url": "http://127.0.0.1:7107",
+      "port": 7107,
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEgDk9f/frTpl2lLE8UKS+1eTOiLkY\n+d1dPXruzzhGhurLyYiqmsDOp3ululXz7YSaQfVIOnFu+H/aejmjNlzlSQ==\n-----END PUBLIC KEY-----\n",
+      "certificate": {
+        "serial": "FTZ-CA-1A85B4E63433E548",
+        "chainId": "ftz-trace-chain-2026",
+        "nodeId": "node-warehouse",
+        "role": "warehouse",
+        "roleLabel": "仓储方",
+        "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEgDk9f/frTpl2lLE8UKS+1eTOiLkY\n+d1dPXruzzhGhurLyYiqmsDOp3ululXz7YSaQfVIOnFu+H/aejmjNlzlSQ==\n-----END PUBLIC KEY-----\n",
+        "issuedAt": "2026-01-01T00:00:00.000Z",
+        "expiresAt": "2035-12-30T00:00:00.000Z",
+        "issuer": "FTZ-TRACE-ROOT-CA",
+        "algorithm": "SM2-SM3",
+        "signature": "304402207c5056b0fa711c7e60c720eb1a2af46e596e994f4f42805e1174063191cdd8d80220104d92cee42a1692276fb84f20ce73ce811b59cf2f081da8e628a9823808dc4a"
+      }
+    }
+  ],
+  "ca": {
+    "issuer": "FTZ-TRACE-ROOT-CA",
+    "algorithm": "SM2-SM3",
+    "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEabKCe7MU9+Nd4MqLUWRPFOI6uvl9\nyQcALpH1uAhEBqTll/sZQk5mpWofhbSr8fpgaStMFITsuqPQeBgsbOHx0Q==\n-----END PUBLIC KEY-----\n",
+    "rootCertDigest": "99accddba9eccd23fb7f51d7f9daf3bfd1dd966b2cf14f7d444c4fa5d3d0241f",
+    "issuedCertificates": 7
+  }
+}

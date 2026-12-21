@@ -1,0 +1,17 @@
+{
+  "issuer": "FTZ-TRACE-TLS-CA",
+  "algorithm": "ECDSA-P256 / SHA-256（TLS 通道），SM2-SM3（链上身份与多签）",
+  "generatedAt": "2026-12-18T06:00:09.227Z",
+  "caCertSha256": "d2456c76a6741ca2d0214f93a1614ed1dd041fc0220335880eec41c657337583",
+  "subjects": [
+    "node-supplier",
+    "node-logistics",
+    "node-customs",
+    "node-regulator",
+    "node-exporter",
+    "node-buyer",
+    "node-warehouse",
+    "backend"
+  ],
+  "note": "本地演示自签 CA；启用 TLS_ENABLED=1 时节点启用 requestCert + rejectUnauthorized 双向认证。"
+}

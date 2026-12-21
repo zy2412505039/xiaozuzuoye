@@ -1,0 +1,24 @@
+{
+  "version": "ORACLE-REGISTRY-V1",
+  "sources": [
+    {
+      "id": "CUSTOMS-DATA-CENTER",
+      "name": "海关总署数据中心（模拟）",
+      "scopes": [
+        "CUSTOMS_DECLARATION",
+        "CUSTOMS_RELEASE"
+      ],
+      "algorithm": "SM2-SM3",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEtOvI11jeXJYt1QDhS9+JuPKg5Thd\nrD4X9KAR0GvYWVEVgVGVHnrSO63r4duvH/x3FYtV7F9+zixukErLhy6Mkw==\n-----END PUBLIC KEY-----\n"
+    },
+    {
+      "id": "CNAS-INSPECTION-LAB",
+      "name": "CNAS 认可第三方检测实验室（模拟）",
+      "scopes": [
+        "QUALITY_RESULT"
+      ],
+      "algorithm": "SM2-SM3",
+      "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEtirDc2wKJpsFMfgZFaAMO7uKNbQp\n09m0T712nMYHHK4rgpDpUqmlUYRfzl+N/yecfPR8hkxc7LE+b0gVDngQjw==\n-----END PUBLIC KEY-----\n"
+    }
+  ]
+}

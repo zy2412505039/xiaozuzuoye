@@ -1,0 +1,2791 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "自贸港跨境商品溯源与存证系统 API",
+    "version": "1.0.0",
+    "description": "由 backend/scripts/gen-openapi.js 从路由源码生成；与 wendang/03-接口文档.md 对应。基址 http://127.0.0.1:3000/api，登录后在请求头携带 Authorization: Bearer <token>。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:3000",
+      "description": "本地运行后端"
+    }
+  ],
+  "tags": [
+    {
+      "name": "认证",
+      "description": "登录与令牌"
+    },
+    {
+      "name": "治理",
+      "description": "联盟治理多签与成员管理"
+    },
+    {
+      "name": "业务",
+      "description": "商品与流转事件"
+    },
+    {
+      "name": "扩展",
+      "description": "CA / 合约生命周期 / 预言机 / 历史状态树"
+    },
+    {
+      "name": "链",
+      "description": "链上账本与节点"
+    },
+    {
+      "name": "扫码风控",
+      "description": "扫码风险预警后台"
+    },
+    {
+      "name": "存证",
+      "description": "链下敏感存证"
+    },
+    {
+      "name": "IoT",
+      "description": "IoT 可信采集"
+    },
+    {
+      "name": "结算",
+      "description": "条件触发自动结算"
+    },
+    {
+      "name": "可观测性",
+      "description": "链浏览器与指标"
+    }
+  ],
+  "paths": {
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "账号登录",
+        "description": "用户名 + 口令登录，返回 Bearer 令牌与角色信息；公开接口",
+        "operationId": "post__api_auth_login",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "tags": [
+          "认证"
+        ],
+        "summary": "GET /api/auth/me",
+        "description": "需登录令牌",
+        "operationId": "get__api_auth_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/governance/policy": {
+      "get": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "当前治理策略",
+        "description": "bft / leader / majority / supermajority 及其批准门槛；需登录令牌",
+        "operationId": "get__api_governance_policy",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "切换治理策略",
+        "description": "仅 regulator；链端 BFT quorum 固定，策略只作更严格的前置约束；需要角色：regulator",
+        "operationId": "post__api_governance_policy",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/members": {
+      "get": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "成员邀请与当前联盟成员",
+        "description": "需登录令牌",
+        "operationId": "get__api_governance_members",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/governance/members/invite": {
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "发起成员邀请",
+        "description": "仅 regulator；演示级治理台账，不自动改写共识成员集；需要角色：regulator",
+        "operationId": "post__api_governance_members_invite",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/members/{id}/confirm": {
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "确认成员邀请",
+        "description": "仅 regulator；达到策略门槛后标记 approved；需要角色：regulator",
+        "operationId": "post__api_governance_members_id_confirm",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/proposals": {
+      "get": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "GET /api/governance/proposals",
+        "description": "需登录令牌",
+        "operationId": "get__api_governance_proposals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "POST /api/governance/proposals",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_governance_proposals",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/proposals/{id}/sign": {
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "POST /api/governance/proposals/{id}/sign",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_governance_proposals_id_sign",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/proposals/{id}/sign-all": {
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "POST /api/governance/proposals/{id}/sign-all",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_governance_proposals_id_sign_all",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/proposals/{id}/execute": {
+      "post": {
+        "tags": [
+          "治理"
+        ],
+        "summary": "POST /api/governance/proposals/{id}/execute",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_governance_proposals_id_execute",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/register": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "商品批次建档",
+        "description": "仅 supplier；编号与名称有格式与长度校验；需要角色：supplier",
+        "operationId": "post__api_products_register",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/quality": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "流转事件上链",
+        "description": "按合约状态机校验前置状态；需要角色：supplier / regulator",
+        "operationId": "post__api_products_id_quality",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/export-ready": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/export-ready",
+        "description": "需要角色：exporter",
+        "operationId": "post__api_products_id_export_ready",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/export-manifest": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/export-manifest",
+        "description": "需要角色：exporter",
+        "operationId": "post__api_products_id_export_manifest",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/warehouse-inbound": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/warehouse-inbound",
+        "description": "需要角色：warehouse",
+        "operationId": "post__api_products_id_warehouse_inbound",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/warehouse-storage": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/warehouse-storage",
+        "description": "需要角色：warehouse / regulator",
+        "operationId": "post__api_products_id_warehouse_storage",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/warehouse-outbound": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/warehouse-outbound",
+        "description": "需要角色：warehouse",
+        "operationId": "post__api_products_id_warehouse_outbound",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/pickup": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/pickup",
+        "description": "需要角色：logistics",
+        "operationId": "post__api_products_id_pickup",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/line-haul": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/line-haul",
+        "description": "需要角色：logistics",
+        "operationId": "post__api_products_id_line_haul",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/transit": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/transit",
+        "description": "需要角色：logistics",
+        "operationId": "post__api_products_id_transit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/bonded-transfer": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/bonded-transfer",
+        "description": "需要角色：logistics",
+        "operationId": "post__api_products_id_bonded_transfer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/arrival": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/arrival",
+        "description": "需要角色：logistics",
+        "operationId": "post__api_products_id_arrival",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/deliver": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/deliver",
+        "description": "需要角色：logistics",
+        "operationId": "post__api_products_id_deliver",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/declare": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/declare",
+        "description": "需要角色：customs",
+        "operationId": "post__api_products_id_declare",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/inspect": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/inspect",
+        "description": "需要角色：customs",
+        "operationId": "post__api_products_id_inspect",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/release": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/release",
+        "description": "需要角色：customs",
+        "operationId": "post__api_products_id_release",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/accept": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/accept",
+        "description": "需要角色：buyer",
+        "operationId": "post__api_products_id_accept",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/settle": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/settle",
+        "description": "需要角色：buyer",
+        "operationId": "post__api_products_id_settle",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/resolve-exception": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/resolve-exception",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_products_id_resolve_exception",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products/{id}/audit": {
+      "post": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "POST /api/products/{id}/audit",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_products_id_audit",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 id"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/products": {
+      "get": {
+        "tags": [
+          "业务"
+        ],
+        "summary": "商品档案列表",
+        "description": "公开接口",
+        "operationId": "get__api_products",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/stats": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/stats",
+        "description": "公开接口",
+        "operationId": "get__api_stats",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/trace/{productId}": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/trace/{productId}",
+        "description": "公开接口",
+        "operationId": "get__api_trace_productId",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 productId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/chain/blocks": {
+      "get": {
+        "tags": [
+          "链"
+        ],
+        "summary": "区块链账本分页",
+        "description": "limit/offset 从最新区块往回分页；公开接口",
+        "operationId": "get__api_chain_blocks",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 30,
+              "minimum": 1,
+              "maximum": 500
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/nodes": {
+      "get": {
+        "tags": [
+          "链"
+        ],
+        "summary": "7 个联盟节点状态",
+        "description": "在线状态、区块高度、mempool 大小；TLS 模式下 URL 显示 https；公开接口",
+        "operationId": "get__api_nodes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/view": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/view",
+        "description": "公开接口",
+        "operationId": "get__api_view",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/extensions": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/extensions",
+        "description": "公开接口",
+        "operationId": "get__api_extensions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/ca": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/ca",
+        "description": "公开接口",
+        "operationId": "get__api_ca",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/oracle": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/oracle",
+        "description": "公开接口",
+        "operationId": "get__api_oracle",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/contracts": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/contracts",
+        "description": "公开接口",
+        "operationId": "get__api_contracts",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/state/timeline": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/state/timeline",
+        "description": "公开接口",
+        "operationId": "get__api_state_timeline",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/state/proof": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/state/proof",
+        "description": "公开接口",
+        "operationId": "get__api_state_proof",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/state": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/state",
+        "description": "公开接口",
+        "operationId": "get__api_state",
+        "parameters": [
+          {
+            "name": "height",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/governance": {
+      "post": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "POST /api/governance",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_governance",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/governance/submit": {
+      "post": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "POST /api/governance/submit",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_governance_submit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/oracle/submit": {
+      "post": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "POST /api/oracle/submit",
+        "description": "需要角色：regulator / supplier / exporter / customs",
+        "operationId": "post__api_oracle_submit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/contract/call": {
+      "post": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "POST /api/contract/call",
+        "description": "需要角色：regulator",
+        "operationId": "post__api_contract_call",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/meta": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/meta",
+        "description": "公开接口",
+        "operationId": "get__api_meta",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/trace/verify": {
+      "post": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "POST /api/trace/verify",
+        "description": "公开接口",
+        "operationId": "post__api_trace_verify",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/proof/{txHash}": {
+      "get": {
+        "tags": [
+          "扩展"
+        ],
+        "summary": "GET /api/proof/{txHash}",
+        "description": "公开接口",
+        "operationId": "get__api_proof_txHash",
+        "parameters": [
+          {
+            "name": "txHash",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 txHash"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/qrcode/{productId}.png": {
+      "get": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "GET /api/qrcode/{productId}.png",
+        "description": "公开接口",
+        "operationId": "get__api_qrcode_productId_png",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 productId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/qrcode/{productId}": {
+      "get": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "GET /api/qrcode/{productId}",
+        "description": "公开接口",
+        "operationId": "get__api_qrcode_productId",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 productId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/qrcodes": {
+      "get": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "GET /api/qrcodes",
+        "description": "公开接口",
+        "operationId": "get__api_qrcodes",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/qrcode/scan/{productId}": {
+      "get": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "扫码上报",
+        "description": "公开入口（等价消费者扫码打点），记录 IP/UA/地域并返回风险判定；地域可用 X-Scan-Region 或 region 参数可信注入；公开接口",
+        "operationId": "get__api_qrcode_scan_productId",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 productId"
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "可信注入的扫码地域（演示异地规则）"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/qrcode/risk/overview": {
+      "get": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "风险看板聚合",
+        "description": "等级分布、24 小时趋势、规则命中、Top 商品；需登录令牌",
+        "operationId": "get__api_qrcode_risk_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/qrcode/risk/alerts": {
+      "get": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "风险预警列表",
+        "description": "需登录令牌",
+        "operationId": "get__api_qrcode_risk_alerts",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/qrcode/risk/reset": {
+      "post": {
+        "tags": [
+          "扫码风控"
+        ],
+        "summary": "复位风控演示数据",
+        "description": "仅 regulator；需要角色：regulator",
+        "operationId": "post__api_qrcode_risk_reset",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/evidence/deposit": {
+      "post": {
+        "tags": [
+          "存证"
+        ],
+        "summary": "POST /api/evidence/deposit",
+        "description": "需登录令牌",
+        "operationId": "post__api_evidence_deposit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/evidence/verify": {
+      "post": {
+        "tags": [
+          "存证"
+        ],
+        "summary": "POST /api/evidence/verify",
+        "description": "需登录令牌",
+        "operationId": "post__api_evidence_verify",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/evidence/list": {
+      "get": {
+        "tags": [
+          "存证"
+        ],
+        "summary": "GET /api/evidence/list",
+        "description": "需登录令牌",
+        "operationId": "get__api_evidence_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/evidence/{offchainId}": {
+      "get": {
+        "tags": [
+          "存证"
+        ],
+        "summary": "GET /api/evidence/{offchainId}",
+        "description": "需登录令牌",
+        "operationId": "get__api_evidence_offchainId",
+        "parameters": [
+          {
+            "name": "offchainId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 offchainId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/iot/devices": {
+      "get": {
+        "tags": [
+          "IoT"
+        ],
+        "summary": "设备清单",
+        "description": "附带每台设备的 CA 证书信任状态；需登录令牌",
+        "operationId": "get__api_iot_devices",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/iot/device-certs": {
+      "get": {
+        "tags": [
+          "IoT"
+        ],
+        "summary": "设备 CA 证书信任台账",
+        "description": "签发者、chainId、吊销列表、各设备证书校验结论；需登录令牌",
+        "operationId": "get__api_iot_device_certs",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/iot/collect": {
+      "post": {
+        "tags": [
+          "IoT"
+        ],
+        "summary": "可信采集上链",
+        "description": "设备 CA 证书校验 + SM2 签名 + 链上公钥验签；仅 warehouse/logistics/regulator；需要角色：warehouse / logistics / regulator",
+        "operationId": "post__api_iot_collect",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/iot/verify": {
+      "post": {
+        "tags": [
+          "IoT"
+        ],
+        "summary": "POST /api/iot/verify",
+        "description": "需登录令牌",
+        "operationId": "post__api_iot_verify",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/settlement/check/{productId}": {
+      "get": {
+        "tags": [
+          "结算"
+        ],
+        "summary": "GET /api/settlement/check/{productId}",
+        "description": "需登录令牌",
+        "operationId": "get__api_settlement_check_productId",
+        "parameters": [
+          {
+            "name": "productId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "路径参数 productId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ]
+      }
+    },
+    "/api/settlement/auto": {
+      "post": {
+        "tags": [
+          "结算"
+        ],
+        "summary": "POST /api/settlement/auto",
+        "description": "需要角色：buyer / regulator",
+        "operationId": "post__api_settlement_auto",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          },
+          "401": {
+            "description": "未登录或令牌失效"
+          },
+          "403": {
+            "description": "角色越权"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "description": "业务入参，详见 wendang/03-接口文档.md"
+            }
+          }
+        }
+      }
+    },
+    "/api/observability/consistency": {
+      "get": {
+        "tags": [
+          "可观测性"
+        ],
+        "summary": "GET /api/observability/consistency",
+        "description": "公开接口",
+        "operationId": "get__api_observability_consistency",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/observability/overview": {
+      "get": {
+        "tags": [
+          "可观测性"
+        ],
+        "summary": "GET /api/observability/overview",
+        "description": "公开接口",
+        "operationId": "get__api_observability_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/observability/metrics": {
+      "get": {
+        "tags": [
+          "可观测性"
+        ],
+        "summary": "Prometheus 文本指标",
+        "description": "公开接口",
+        "operationId": "get__api_observability_metrics",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    },
+    "/api/storage": {
+      "get": {
+        "tags": [
+          "可观测性"
+        ],
+        "summary": "GET /api/storage",
+        "description": "公开接口",
+        "operationId": "get__api_storage",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功（JSON）"
+          },
+          "400": {
+            "description": "入参或业务状态校验失败"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "POST /api/auth/login 返回的令牌（自研 HMAC-SM3 签名令牌，8 小时有效）；匿名访问受保护接口返回 401，角色不符返回 403"
+      }
+    }
+  }
+}

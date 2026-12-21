@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-logistics",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEsgEc/rwv9ooUmBLXmNAadR0i/IMp\ndMbK+60Q0ymTqKEjpe5pt/3OspLEDZAAWbO+7tcuN0O9I6EQOEMIzczj7Q==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgQQTTDGgAP2QgbkXL\nPFEY2BfaOdp+bop9ZMAwXdc0hpWhRANCAASyARz+vC/2ihSYEteY0Bp1HSL8gyl0\nxsr7rRDTKZOooSOl7mm3/c6yksQNkABZs77u1y43Q70joRA4QwjNzOPt\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}

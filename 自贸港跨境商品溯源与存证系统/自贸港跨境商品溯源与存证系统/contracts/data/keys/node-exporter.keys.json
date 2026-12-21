@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-exporter",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEu50N8hbSOQSfE/+CeqRfuz2DbnZl\nF+9I78DTJU/xW1jfhmZLcrYFtRLd0hSStP0btJUkJnpLLi/OLBmq0440Rw==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQg2u621ifd9A8iq0l8\nHRcBXndBTCWRwwgKF+lh+ip+1ZihRANCAAS7nQ3yFtI5BJ8T/4J6pF+7PYNudmUX\n70jvwNMlT/FbWN+GZktytgW1Et3SFJK0/Ru0lSQmeksuL84sGarTjjRH\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}

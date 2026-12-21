@@ -1,0 +1,6 @@
+{
+  "nodeId": "node-buyer",
+  "publicKey": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoEcz1UBgi0DQgAEpg5bky9Qp9pb47vC2y25Vzl9O/DS\nP+ajA1TkYK6Tvh6VrYHWlkN1rV7sDqzZXwKwbhNMHK8d/XoKiDVTXTGaRA==\n-----END PUBLIC KEY-----\n",
+  "privateKey": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqBHM9VAYItBG0wawIBAQQgLivHEkw4V9VNU7/R\ntH+keyQGTrdIdtL/5Zcz0bGVGi+hRANCAASmDluTL1Cn2lvju8LbLblXOX078NI/\n5qMDVORgrpO+HpWtgdaWQ3WtXuwOrNlfArBuE0wcrx39egqINVNdMZpE\n-----END PRIVATE KEY-----\n",
+  "algorithm": "SM2-SM3"
+}
